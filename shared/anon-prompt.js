@@ -56,8 +56,8 @@
     textEl.appendChild(part === "{bug}" ? bug : document.createTextNode(part));
   });
   box.querySelector(".bc-anon-check span").textContent = t("Do not show again");
-  box.querySelector(".bc-anon-stay").textContent = t("Got it");
-  box.querySelector(".bc-anon-stay").title = t("Got it");
+  box.querySelector(".bc-anon-stay").textContent = t("Let's start");
+  box.querySelector(".bc-anon-stay").title = t("Let's start");
   box.querySelector("input").title = t("Do not show again");
   document.body.appendChild(box);
 
