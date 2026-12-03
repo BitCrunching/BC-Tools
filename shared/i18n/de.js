@@ -1991,6 +1991,5 @@ window.BC_I18N = {
  "{names} {word} animated — Convert only outputs a single still frame, the animation won't carry over.": "Animierte Dateien: {names} – Convert erzeugt nur ein einzelnes Standbild, die Animation wird nicht übernommen.",
  "{n} files weren't a supported image or PDF format and were skipped.": "Übersprungene Dateien, die weder unterstützte Bilder noch PDFs waren: {n}.",
  "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— dieses PDF ist größer als 10 MB, was viele E-Mail-Server, Upload-Portale und Galerien ablehnen. Datei komprimieren verkleinert die Bilder darin gerade so weit, dass es unter 10 MB passt. Text bleibt scharf, nichts verlässt Ihr Gerät.",
- "Still stuck? Email {email} or {bug}.": "Immer noch Probleme? Schreiben Sie an {email} oder nutzen Sie „{bug}“.",
- "Email us": "Schreiben Sie uns"
+ "Help us improve by reporting it. {bug}": "Helfen Sie uns, besser zu werden, und melden Sie es. {bug}"
 };

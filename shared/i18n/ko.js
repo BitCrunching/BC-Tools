@@ -1991,6 +1991,5 @@ window.BC_I18N = {
  "{names} {word} animated — Convert only outputs a single still frame, the animation won't carry over.": "{names}은(는) 애니메이션입니다. Convert는 정지 프레임 하나만 출력하므로 애니메이션은 이어지지 않습니다.",
  "{n} files weren't a supported image or PDF format and were skipped.": "파일 {n}개가 지원되는 이미지 또는 PDF 형식이 아니어서 건너뛰었습니다.",
  "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— 이 PDF는 10MB를 넘어 많은 이메일 서버, 업로드 포털, 갤러리에서 거부됩니다. 파일 압축은 10MB 아래로 맞추도록 안의 이미지를 필요한 만큼만 줄입니다. 텍스트는 선명하게 유지되며 어떤 것도 기기 밖으로 나가지 않습니다.",
- "Still stuck? Email {email} or {bug}.": "아직 해결되지 않았나요? {email}로 이메일을 보내거나 '{bug}' 버튼을 눌러 주세요.",
- "Email us": "이메일 보내기"
+ "Help us improve by reporting it. {bug}": "신고해서 개선에 도움을 주세요. {bug}"
 };
