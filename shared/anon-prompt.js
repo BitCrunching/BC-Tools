@@ -26,7 +26,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=1";
+  css.href = "/shared/anon-prompt.css?v=2";
   document.head.appendChild(css);
   document.documentElement.classList.add("bc-anon-open");
 
@@ -39,16 +39,25 @@
     '<p class="bc-anon-text"></p>' +
     '<label class="bc-anon-check"><input type="checkbox"><span></span></label>' +
     '<div class="bc-anon-actions">' +
-      '<button type="button" class="bc-anon-share"></button>' +
       '<button type="button" class="bc-anon-stay"></button>' +
     '</div>';
   box.querySelector(".bc-anon-title").textContent = t("You open fully anonymous site!");
-  box.querySelector(".bc-anon-text").textContent = t("But to help us improve this site, you can share your visit data by sharing GA4 analytics.");
+  const bug = document.createElement("button");
+  bug.type = "button";
+  bug.className = "bc-anon-link";
+  bug.textContent = t("Squash a Bug");
+  bug.title = t("Squash a Bug");
+  bug.addEventListener("click", () => {
+    const report = document.getElementById("navReportBtn");
+    if (report) report.click();
+  });
+  const textEl = box.querySelector(".bc-anon-text");
+  t("If you wish to help us keep improving this site, you may report any bugs, ideas or feedback via our {bug} button").split(/(\{bug\})/).forEach(part => {
+    textEl.appendChild(part === "{bug}" ? bug : document.createTextNode(part));
+  });
   box.querySelector(".bc-anon-check span").textContent = t("Do not show again");
-  box.querySelector(".bc-anon-share").textContent = t("Share GA4 analytics");
-  box.querySelector(".bc-anon-stay").textContent = t("Stay anonymous");
-  box.querySelector(".bc-anon-share").title = t("Share GA4 analytics");
-  box.querySelector(".bc-anon-stay").title = t("Stay anonymous");
+  box.querySelector(".bc-anon-stay").textContent = t("Got it");
+  box.querySelector(".bc-anon-stay").title = t("Got it");
   box.querySelector("input").title = t("Do not show again");
   document.body.appendChild(box);
 
@@ -64,6 +73,5 @@
     document.documentElement.classList.remove("bc-anon-open");
   }
 
-  box.querySelector(".bc-anon-share").addEventListener("click", () => choose(true));
   box.querySelector(".bc-anon-stay").addEventListener("click", () => choose(false));
 })();
