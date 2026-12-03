@@ -53,9 +53,17 @@
     const report = document.getElementById("navReportBtn");
     if (report) report.click();
   });
+  const discord = document.createElement("a");
+  discord.className = "bc-anon-link";
+  discord.href = "https://discord.gg/vZNN9vwHS7";
+  discord.target = "_blank";
+  discord.rel = "noopener";
+  discord.textContent = t("Discord server");
   const textEl = box.querySelector(".bc-anon-text");
-  t("If you'd like to help improve this site, you can report bugs, ideas or feedback with our {bug} button.").split(/(\{bug\})/).forEach(part => {
-    textEl.appendChild(part === "{bug}" ? bug : document.createTextNode(part));
+  const nodes = { bug, discord };
+  t("If you'd like to help improve this site, you can report bugs, ideas or feedback with our {bug} button. Or join our {discord}.").split(/(\{bug\}|\{discord\})/).forEach(part => {
+    const m = /^\{(bug|discord)\}$/.exec(part);
+    textEl.appendChild(m ? nodes[m[1]] : document.createTextNode(part));
   });
   box.querySelector(".bc-anon-check span").textContent = t("Do not show again");
   box.querySelector(".bc-anon-stay").textContent = t("Let's get started");
