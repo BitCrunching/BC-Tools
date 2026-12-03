@@ -1991,6 +1991,5 @@ window.BC_I18N = {
  "{names} {word} animated — Convert only outputs a single still frame, the animation won't carry over.": "File beranimasi: {names} — Convert hanya menghasilkan satu frame diam, animasi tidak akan terbawa.",
  "{n} files weren't a supported image or PDF format and were skipped.": "Jumlah file yang bukan gambar atau PDF yang didukung dan dilewati: {n}.",
  "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— PDF ini lebih dari 10 MB, yang ditolak banyak server email, portal unggah, dan galeri. Kompres berkas mengecilkan gambar di dalamnya secukupnya agar muat di bawah 10 MB. Teks tetap tajam, tidak ada yang keluar dari perangkat Anda.",
- "Still stuck? Email {email} or {bug}.": "Masih bermasalah? Kirim email ke {email} atau gunakan “{bug}”.",
- "Email us": "Kirim email kepada kami"
+ "Help us improve by reporting it. {bug}": "Bantu kami berkembang dengan melaporkannya. {bug}"
 };
