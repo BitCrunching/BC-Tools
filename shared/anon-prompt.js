@@ -9,7 +9,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=18";
+  css.href = "/shared/anon-prompt.css?v=19";
   document.head.appendChild(css);
   document.documentElement.classList.add("bc-anon-open");
 
@@ -20,11 +20,11 @@
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-labelledby", "bcAnonTitle");
   box.innerHTML =
-    '<h2 class="bc-anon-title" id="bcAnonTitle"></h2>' +
-    '<div class="bc-anon-row">' +
+    '<div class="bc-anon-main">' +
+      '<h2 class="bc-anon-title" id="bcAnonTitle"></h2>' +
       '<p class="bc-anon-text"></p>' +
-      '<button type="button" class="bc-anon-stay bc-hover-fill bc-hover-fill--primary bc-icon-btn"></button>' +
-    '</div>';
+    '</div>' +
+    '<button type="button" class="bc-anon-stay bc-hover-fill bc-hover-fill--primary bc-icon-btn"></button>';
   box.querySelector(".bc-anon-title").textContent = t("You are now on 100% anonymous site!");
 
   const bug = document.createElement("button");
