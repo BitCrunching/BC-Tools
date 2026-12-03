@@ -61,7 +61,7 @@
   discord.textContent = t("Discord server");
   const textEl = box.querySelector(".bc-anon-text");
   const nodes = { bug, discord };
-  t("If you'd like to help improve this site, you can report bugs, ideas or feedback with our {bug} button. Or join our {discord}.").split(/(\{bug\}|\{discord\})/).forEach(part => {
+  t("If you'd like to help improve this site, you can report bugs, ideas or feedback with our {bug} button. Or join our {discord} and share your love.").split(/(\{bug\}|\{discord\})/).forEach(part => {
     const m = /^\{(bug|discord)\}$/.exec(part);
     textEl.appendChild(m ? nodes[m[1]] : document.createTextNode(part));
   });
