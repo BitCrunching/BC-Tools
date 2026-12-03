@@ -14,7 +14,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=21";
+  css.href = "/shared/anon-prompt.css?v=22";
   document.head.appendChild(css);
   document.documentElement.classList.add("bc-anon-open");
 
@@ -28,7 +28,7 @@
       '<p class="bc-anon-text"></p>' +
     '</div>' +
     '<button type="button" class="bc-anon-stay bc-hover-fill bc-hover-fill--primary bc-icon-btn"></button>' +
-    '<button type="button" class="bc-anon-close bc-remove-btn">&times;</button>';
+    '<button type="button" class="bc-anon-close">&times;</button>';
   box.querySelector(".bc-anon-title").textContent = t("You are now on 100% anonymous site!");
 
   const bug = document.createElement("button");
