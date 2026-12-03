@@ -26,7 +26,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=11";
+  css.href = "/shared/anon-prompt.css?v=12";
   document.head.appendChild(css);
   document.documentElement.classList.add("bc-anon-open");
 
@@ -38,9 +38,9 @@
     '<h2 class="bc-anon-title" id="bcAnonTitle"></h2>' +
     '<p class="bc-anon-text"></p>' +
     '<div class="bc-anon-foot">' +
-      '<label class="bc-anon-check"><input type="checkbox"><span></span></label>' +
+      '<button type="button" class="bc-anon-check bc-hover-fill" aria-pressed="false"></button>' +
       '<div class="bc-anon-actions">' +
-        '<button type="button" class="bc-anon-stay"></button>' +
+        '<button type="button" class="bc-anon-stay bc-hover-fill bc-hover-fill--primary bc-icon-btn"></button>' +
       '</div>' +
     '</div>';
   box.querySelector(".bc-anon-title").textContent = t("You are now on 100% anonymous site!");
@@ -65,18 +65,22 @@
     const m = /^\{(bug|discord)\}$/.exec(part);
     textEl.appendChild(m ? nodes[m[1]] : document.createTextNode(part));
   });
-  box.querySelector(".bc-anon-check span").textContent = t("Do not show again");
+  const check = box.querySelector(".bc-anon-check");
+  check.textContent = t("Do not show again");
+  check.title = t("Do not show again");
+  check.addEventListener("click", () => {
+    check.setAttribute("aria-pressed", String(check.getAttribute("aria-pressed") !== "true"));
+  });
   const go = box.querySelector(".bc-anon-stay");
   go.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   go.title = t("Let's get started");
   go.setAttribute("aria-label", t("Let's get started"));
-  box.querySelector("input").title = t("Do not show again");
   document.body.appendChild(box);
 
   function choose(analytics){
     const prefs = { analytics, advertising: false };
     applyConsent(analytics);
-    const remember = box.querySelector("input").checked;
+    const remember = check.getAttribute("aria-pressed") === "true";
     try {
       if (remember) localStorage.setItem(KEY, JSON.stringify(prefs));
       else sessionStorage.setItem(SESSION_KEY, JSON.stringify(prefs));
