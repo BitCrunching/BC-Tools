@@ -1157,6 +1157,34 @@ function bcFormatFileSize(bytes){
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/* Failure messages go through here: the message plus "Still stuck? Email
+   <address> or Squash a Bug." so a user whose file won't load or download
+   fails has somewhere to turn. Opens the header report dialog. */
+function bcErrorStatus(el, message){
+  if (!el) return;
+  el.textContent = message + " ";
+  el.querySelectorAll(".bc-status-link").forEach(n => n.remove());
+  const mail = document.createElement("a");
+  mail.className = "bc-status-link";
+  mail.href = "mailto:contact@bitcrunching.com";
+  mail.textContent = "contact@bitcrunching.com";
+  mail.title = bcT("Email us");
+  const bug = document.createElement("button");
+  bug.type = "button";
+  bug.className = "bc-status-link";
+  bug.textContent = bcT("Squash a Bug");
+  bug.title = bcT("Squash a Bug");
+  bug.addEventListener("click", () => {
+    const report = document.getElementById("navReportBtn");
+    if (report) report.click();
+  });
+  const nodes = { email: mail, bug };
+  bcT("Still stuck? Email {email} or {bug}.").split(/(\{email\}|\{bug\})/).forEach(part => {
+    const m = /^\{(email|bug)\}$/.exec(part);
+    el.appendChild(m ? nodes[m[1]] : document.createTextNode(part));
+  });
+}
+
 /* ===== Editable output file name (per file row) =====
    Coudio's pattern, shared: the row shows an input holding the output's
    base name (no extension — that comes from the output format); the tool

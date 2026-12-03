@@ -356,7 +356,7 @@
     setTimeout(() => {
       if (token !== fileLoadToken || video.readyState > 0) return;
       resetGif();
-      statusEl.textContent = bcT("Couldn't read that video — it may be corrupted or in an unsupported format.");
+      bcErrorStatus(statusEl, bcT("Couldn't read that video — it may be corrupted or in an unsupported format."));
     }, 8000);
     videoWrap.classList.remove("active");
     placeStatus();
@@ -1145,7 +1145,10 @@
   bcRegisterKeyShortcut("b", captionBoldBtn);
   bcRegisterKeyShortcut("i", captionItalicBtn);
   bcRegisterKeyShortcut("u", captionUnderlineBtn);
-  bcRegisterKeyShortcut("d", downloadBtn);
+  bcRegisterKeyShortcut("d", { click(){
+    if (downloadBtn.offsetParent) downloadBtn.click();
+    else if (!convertBtn.disabled && convertBtn.offsetParent) convertBtn.click();
+  } });
 
   /* ===== Dropdowns (Font / Color & style / Crop / Playback) =====
      Same trigger+menu pattern as Context's color dropdown: one open at
@@ -1397,7 +1400,7 @@
        "back to a blank slate" reset) — set the message after calling it,
        not before, or resetGif() immediately wipes it back out. */
     resetGif();
-    statusEl.textContent = bcT("Couldn't read that video — it may be corrupted or in an unsupported format.");
+    bcErrorStatus(statusEl, bcT("Couldn't read that video — it may be corrupted or in an unsupported format."));
   });
 
   /* Same "×" remove pattern as Context's ctRemoveBtn — clears the
@@ -1748,7 +1751,7 @@
 
       gif.render();
     } catch (err){
-      statusEl.textContent = bcT("Something went wrong converting this video.");
+      bcErrorStatus(statusEl, bcT("Something went wrong converting this video."));
       convertBtn.disabled = false;
       finishPrivacyCheck(document.getElementById("gifPrivacyBadge"), "convert");
     }

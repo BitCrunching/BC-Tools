@@ -375,7 +375,7 @@
                 status.textContent = bcT("Done — {0} cleaned.", [item.file.name]);
               } catch (err){
                 console.error(err);
-                status.textContent = bcT("Couldn't clean {0}. Please try again.", [item.file.name]);
+                bcErrorStatus(status, bcT("Couldn't clean {0}. Please try again.", [item.file.name]));
               }
               item.cleaning = false;
             }
@@ -652,7 +652,7 @@
     } catch (err){
       console.error(err);
       item.cleaning = false;
-      status.textContent = bcT("Couldn't clean {0}. Please try again.", [item.file.name]);
+      bcErrorStatus(status, bcT("Couldn't clean {0}. Please try again.", [item.file.name]));
       buttons.forEach(btn => { btn.disabled = false; });
     }
   }
@@ -695,7 +695,7 @@
         } catch (err){
           console.error(err);
           item.cleaning = false;
-          status.textContent = bcT("Couldn't clean {0}. Please try again.", [item.file.name]);
+          bcErrorStatus(status, bcT("Couldn't clean {0}. Please try again.", [item.file.name]));
         }
       }
     } finally {

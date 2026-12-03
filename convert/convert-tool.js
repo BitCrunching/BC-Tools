@@ -1065,7 +1065,7 @@
       }
     } catch (err){
       console.error(err);
-      status.textContent = bcT("Something went wrong during conversion.");
+      bcErrorStatus(status, bcT("Something went wrong during conversion."));
     } finally {
       convertBtn.disabled = files.length === 0 && lastOutputs.length === 0;
       finishPrivacyCheck(document.getElementById("cvPrivacyBadge"));
@@ -1279,7 +1279,7 @@
       bcDbClear(CV_DB_NAME, CV_DB_STORE);
     } catch (err){
       console.error(err);
-      status.textContent = bcT("Something went wrong during conversion.");
+      bcErrorStatus(status, bcT("Something went wrong during conversion."));
     } finally {
       convertBtn.disabled = files.length === 0 && lastOutputs.length === 0;
       convertBtn.textContent = convertBtnIdleLabel();
