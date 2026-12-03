@@ -4,15 +4,18 @@ html.bc-anon-open .cookie-banner{
 
 .bc-anon{
   position:fixed;
-  left:16px;
-  right:16px;
-  bottom:16px;
+  inset:0;
   z-index:1000;
   display:flex;
   flex-direction:column;
   gap:16px;
-  max-width:920px;
-  margin:0 auto;
+  box-sizing:border-box;
+  width:min(920px, calc(100vw - 32px));
+  height:fit-content;
+  max-height:calc(100vh - 32px);
+  overflow:auto;
+  margin:auto;
+  animation:bc-anon-pound 1.8s ease-in-out infinite;
   padding:32px 36px;
   background:#1d2436;
   border:1px solid rgba(255,255,255,.14);
@@ -119,4 +122,23 @@ html[data-theme="light"] .bc-anon-check{
 .bc-anon-link:hover,
 .bc-anon-link:focus-visible{
   opacity:.75;
+}
+
+@keyframes bc-anon-pound{
+  0%, 100%{ transform:scale(1); }
+  8%{ transform:scale(1.035); }
+  16%{ transform:scale(1); }
+  24%{ transform:scale(1.025); }
+  34%{ transform:scale(1); }
+}
+
+.bc-anon:hover,
+.bc-anon:focus-within{
+  animation-play-state:paused;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .bc-anon{
+    animation:none;
+  }
 }
