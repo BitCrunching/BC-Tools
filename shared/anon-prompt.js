@@ -26,7 +26,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=4";
+  css.href = "/shared/anon-prompt.css?v=5";
   document.head.appendChild(css);
   document.documentElement.classList.add("bc-anon-open");
 
