@@ -52,7 +52,7 @@
     if (report) report.click();
   });
   const textEl = box.querySelector(".bc-anon-text");
-  t("If you wish to help us keep improving this site, you may report any bugs, ideas or feedback via our {bug} button").split(/(\{bug\})/).forEach(part => {
+  t("If you wish to contribute to improving this site, you may report any bugs, ideas or feedback via our {bug} button").split(/(\{bug\})/).forEach(part => {
     textEl.appendChild(part === "{bug}" ? bug : document.createTextNode(part));
   });
   box.querySelector(".bc-anon-check span").textContent = t("Do not show again");
