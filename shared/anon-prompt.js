@@ -41,7 +41,7 @@
     '<div class="bc-anon-actions">' +
       '<button type="button" class="bc-anon-stay"></button>' +
     '</div>';
-  box.querySelector(".bc-anon-title").textContent = t("You open fully anonymous site!");
+  box.querySelector(".bc-anon-title").textContent = t("You are now on 100% anonymous site!");
   const bug = document.createElement("button");
   bug.type = "button";
   bug.className = "bc-anon-link";
