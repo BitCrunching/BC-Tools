@@ -1970,5 +1970,7 @@ window.BC_I18N = {
  "{count} {word} loaded — choose an output format": "Fișiere încărcate: {count} — alege un format de ieșire",
  "{names} {word} animated — Convert only outputs a single still frame, the animation won't carry over.": "Fișiere animate: {names} — Convert produce doar un singur cadru fix, animația nu va fi păstrată.",
  "{n} files weren't a supported image or PDF format and were skipped.": "{n} fișiere nu erau într-un format de imagine sau PDF acceptat și au fost omise.",
- "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— acest PDF depășește 10 MB, ceea ce multe servere de e-mail, portaluri de încărcare și galerii resping. Comprimă fișierul micșorează imaginile din el doar cât e nevoie pentru a încăpea sub 10 MB. Textul rămâne clar și nimic nu părăsește dispozitivul tău."
+ "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— acest PDF depășește 10 MB, ceea ce multe servere de e-mail, portaluri de încărcare și galerii resping. Comprimă fișierul micșorează imaginile din el doar cât e nevoie pentru a încăpea sub 10 MB. Textul rămâne clar și nimic nu părăsește dispozitivul tău.",
+ "Still stuck? Email {email} or {bug}.": "Tot nu merge? Scrie la {email} sau folosește „{bug}”.",
+ "Email us": "Scrie-ne"
 };

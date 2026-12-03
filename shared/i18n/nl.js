@@ -1990,5 +1990,7 @@ window.BC_I18N = {
  "{count} {word} loaded — choose an output format": "Geladen bestanden: {count} – kies een uitvoerformaat",
  "{names} {word} animated — Convert only outputs a single still frame, the animation won't carry over.": "Geanimeerde bestanden: {names} – Convert geeft alleen een enkel stilstaand beeld als uitvoer, de animatie gaat niet mee.",
  "{n} files weren't a supported image or PDF format and were skipped.": "{n} bestanden waren geen ondersteunde afbeelding of pdf en zijn overgeslagen.",
- "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— deze PDF is groter dan 10 MB, wat veel e-mailservers, uploadportalen en galerijen weigeren. Bestand comprimeren verkleint de afbeeldingen erin net genoeg om onder 10 MB te komen. Tekst blijft scherp en niets verlaat je apparaat."
+ "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— deze PDF is groter dan 10 MB, wat veel e-mailservers, uploadportalen en galerijen weigeren. Bestand comprimeren verkleint de afbeeldingen erin net genoeg om onder 10 MB te komen. Tekst blijft scherp en niets verlaat je apparaat.",
+ "Still stuck? Email {email} or {bug}.": "Nog steeds vast? Mail naar {email} of gebruik “{bug}”.",
+ "Email us": "Mail ons"
 };

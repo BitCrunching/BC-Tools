@@ -265,7 +265,7 @@
         status.textContent = "";
       } catch (err){
         console.error(err);
-        status.textContent = bcT("Couldn't read that HEIC file — it may be corrupted or unsupported.");
+        bcErrorStatus(status, bcT("Couldn't read that HEIC file — it may be corrupted or unsupported."));
         return;
       }
     }
@@ -301,7 +301,7 @@
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      status.textContent = bcT("Couldn't read that image — it may be corrupted or an unsupported format.");
+      bcErrorStatus(status, bcT("Couldn't read that image — it may be corrupted or an unsupported format."));
       isRestoringSession = false;
     };
     img.src = url;

@@ -281,7 +281,7 @@
       return;
     }
     if (!window.pdfjsLib){
-      status.textContent = bcT("PDF engine failed to load.");
+      bcErrorStatus(status, bcT("PDF engine failed to load."));
       return;
     }
     status.textContent = bcT("Preparing \"{0}\"...", [file.name]);
@@ -310,7 +310,7 @@
       doc = await pdfjsLib.getDocument({ data: bytes }).promise;
     } catch (err){
       console.error(err);
-      status.textContent = bcT("Couldn't read that PDF — it may be corrupted or password-protected.");
+      bcErrorStatus(status, bcT("Couldn't read that PDF — it may be corrupted or password-protected."));
       return;
     }
     clearPageCache();
@@ -1719,7 +1719,7 @@
     } catch (err){
       console.error(err);
       if (currentFile !== source){ compressBusy = false; if (!currentFile) status.textContent = ""; return; }
-      status.textContent = bcT("Couldn't compress this PDF.");
+      bcErrorStatus(status, bcT("Couldn't compress this PDF."));
       compressBusy = false;
       downloadBtn.disabled = false;
       compressWrap.hidden = false;
@@ -3325,7 +3325,7 @@
       }
     } catch (err){
       console.error(err);
-      status.textContent = bcT("Something went wrong — please try again.");
+      bcErrorStatus(status, bcT("Something went wrong — please try again."));
     } finally {
       downloadBtn.disabled = false;
       finishPrivacyCheck(document.getElementById("ctPrivacyBadge"));

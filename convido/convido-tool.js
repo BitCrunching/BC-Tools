@@ -620,7 +620,7 @@
     if (failed && !done) status.textContent = failed === 1 && queue.length === 1
       ? bcT("Couldn't convert {0}. Try another format.", [queue[0].file.name])
       : bcT("Couldn't convert {0} files. Try another format.", [failed]);
-    else if (failed) status.textContent = bcT("Done — {0} converted, {1} couldn't be converted.", [done, failed]);
+    else if (failed) bcErrorStatus(status, bcT("Done — {0} converted, {1} couldn't be converted.", [done, failed]));
     else if (done) status.textContent = done === 1 && queue.length === 1
       ? bcT("Done — {0} saved.", [queue[0].result.name])
       : bcT("Done — {0} videos converted.", [done]);

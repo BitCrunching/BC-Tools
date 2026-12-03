@@ -496,7 +496,7 @@
     if (failed && !done) status.textContent = failed === 1 && queue.length === 1
       ? bcT("Couldn't compress {0}. Try another level or a smaller size.", [queue[0].file.name])
       : bcT("Couldn't compress {0} files. Try another level or a smaller size.", [failed]);
-    else if (failed) status.textContent = bcT("Done — {0} compressed, {1} couldn't be compressed.", [done, failed]);
+    else if (failed) bcErrorStatus(status, bcT("Done — {0} compressed, {1} couldn't be compressed.", [done, failed]));
     else if (done) status.textContent = done === 1 && queue.length === 1
       ? bcT("Done — {0} saved.", [resultNameOf(queue[0])])
       : bcT("Done — {0} videos compressed.", [done]);
