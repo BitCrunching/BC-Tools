@@ -1561,6 +1561,7 @@ bcRegisterEscapable(
    own and just remembers the last choice. */
 (function(){
   const FLAGS = {
+      'en-us': '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect y="0.00" width="60" height="3.08" fill="#B22234"/><rect y="6.15" width="60" height="3.08" fill="#B22234"/><rect y="12.31" width="60" height="3.08" fill="#B22234"/><rect y="18.46" width="60" height="3.08" fill="#B22234"/><rect y="24.62" width="60" height="3.08" fill="#B22234"/><rect y="30.77" width="60" height="3.08" fill="#B22234"/><rect y="36.92" width="60" height="3.08" fill="#B22234"/><rect width="24" height="21.54" fill="#3C3B6E"/><circle cx="2.4" cy="2.2" r="1" fill="#fff"/><circle cx="7.2" cy="2.2" r="1" fill="#fff"/><circle cx="12.0" cy="2.2" r="1" fill="#fff"/><circle cx="16.8" cy="2.2" r="1" fill="#fff"/><circle cx="21.6" cy="2.2" r="1" fill="#fff"/><circle cx="2.4" cy="6.5" r="1" fill="#fff"/><circle cx="7.2" cy="6.5" r="1" fill="#fff"/><circle cx="12.0" cy="6.5" r="1" fill="#fff"/><circle cx="16.8" cy="6.5" r="1" fill="#fff"/><circle cx="21.6" cy="6.5" r="1" fill="#fff"/><circle cx="2.4" cy="10.8" r="1" fill="#fff"/><circle cx="7.2" cy="10.8" r="1" fill="#fff"/><circle cx="12.0" cy="10.8" r="1" fill="#fff"/><circle cx="16.8" cy="10.8" r="1" fill="#fff"/><circle cx="21.6" cy="10.8" r="1" fill="#fff"/><circle cx="2.4" cy="15.1" r="1" fill="#fff"/><circle cx="7.2" cy="15.1" r="1" fill="#fff"/><circle cx="12.0" cy="15.1" r="1" fill="#fff"/><circle cx="16.8" cy="15.1" r="1" fill="#fff"/><circle cx="21.6" cy="15.1" r="1" fill="#fff"/><circle cx="2.4" cy="19.4" r="1" fill="#fff"/><circle cx="7.2" cy="19.4" r="1" fill="#fff"/><circle cx="12.0" cy="19.4" r="1" fill="#fff"/><circle cx="16.8" cy="19.4" r="1" fill="#fff"/><circle cx="21.6" cy="19.4" r="1" fill="#fff"/></svg>',
       en: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8"/></svg>',
       de: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#FFCE00"/><rect width="60" height="26.7" fill="#DD0000"/><rect width="60" height="13.3" fill="#000"/></svg>',
       nl: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#21468B"/><rect width="60" height="26.7" fill="#fff"/><rect width="60" height="13.3" fill="#AE1C28"/></svg>',
@@ -1575,6 +1576,9 @@ bcRegisterEscapable(
       id: '<svg viewBox="0 0 60 40"><rect width="60" height="20" fill="#E70011"/><rect y="20" width="60" height="20" fill="#fff"/></svg>',
       pl: '<svg viewBox="0 0 60 40"><rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#DC143C"/></svg>'
     };
+  const NAMES = { en: "English (UK)", "en-us": "English (US)", cs: "Česky", pl: "Polski", id: "Indonesia", es: "Español", de: "Deutsch", nl: "Nederlands", fr: "Français", it: "Italiano", pt: "Português", ro: "Română", ja: "日本語", ko: "한국어" };
+  window.BC_FLAGS = FLAGS;
+  window.BC_LANG_NAMES = NAMES;
   function applySavedLang(){
     let saved = null;
     try { saved = localStorage.getItem("bc-lang"); } catch (e) { /* storage unavailable */ }
@@ -1591,10 +1595,9 @@ bcRegisterEscapable(
     const nav = document.querySelector(".nav-right");
     if (!nav || nav.querySelector(".nav-lang-wrap")) return;
     const current = document.documentElement.lang || "en";
-    const ORDER = ["en", "nl", "de", "es", "fr", "it", "pl", "pt", "ro", "cs", "id", "ja", "ko"];
+    const ORDER = ["en", "en-us", "nl", "de", "es", "fr", "it", "pl", "pt", "ro", "cs", "id", "ja", "ko"];
     const alts = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].filter(l => l.hreflang !== "x-default").sort((a, b) => ORDER.indexOf(a.hreflang) - ORDER.indexOf(b.hreflang));
     if (alts.length < 2) return;
-    const NAMES = { en: "English", cs: "Česky", pl: "Polski", id: "Indonesia", es: "Español", de: "Deutsch", nl: "Nederlands", fr: "Français", it: "Italiano", pt: "Português", ro: "Română", ja: "日本語", ko: "한국어" };
     const wrap = document.createElement("div");
     wrap.className = "nav-lang-wrap";
     const btn = document.createElement("button");
