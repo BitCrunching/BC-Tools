@@ -47,7 +47,7 @@
   const bug = document.createElement("button");
   bug.type = "button";
   bug.className = "bc-anon-link";
-  bug.textContent = t("Squash a Bug");
+  bug.textContent = t("with us");
   bug.title = t("Squash a Bug");
   bug.addEventListener("click", () => {
     const report = document.getElementById("navReportBtn");
@@ -61,7 +61,7 @@
   discord.textContent = t("Discord server");
   const textEl = box.querySelector(".bc-anon-text");
   const nodes = { bug, discord };
-  t("If you'd like to help improve this site, you can report bugs, ideas or feedback with our {bug} button. Or join our {discord} and share your love.").split(/(\{bug\}|\{discord\})/).forEach(part => {
+  t("Help us improve by reporting bugs, ideas or feedback {bug} and join our {discord}.").split(/(\{bug\}|\{discord\})/).forEach(part => {
     const m = /^\{(bug|discord)\}$/.exec(part);
     textEl.appendChild(m ? nodes[m[1]] : document.createTextNode(part));
   });
