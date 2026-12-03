@@ -123,20 +123,6 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
 <link rel="apple-touch-icon" href="/favicon.svg?v=4">
 
-<!-- GA4 — gated behind Consent Mode until cookie consent is granted -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  gtag("consent", "default", {
-    analytics_storage: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied"
-  });
-  gtag("js", new Date());
-  gtag("config", "G-0V94NKKLF7");
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0V94NKKLF7"></script>
 
 <!-- The tool-icon SVGs/mask rules live in shared/icons.css, the one
      canonical copy every tool page also points at (via @import inside
@@ -2255,16 +2241,6 @@ footer a{
       </div>
       <p class="cookie-cat-detail" id="cookieCatDetailNecessary" hidden>Questi mantengono funzionante l'essenziale: ricordare la tua scelta sui cookie, la tua lingua e il tuo tema chiaro/scuro. Non possono essere disattivati e, come tutto il resto su questo sito, non lasciano mai il tuo dispositivo.</p>
     </div>
-    <div class="cookie-cat">
-      <div class="cookie-cat-row">
-        <button type="button" class="cookie-cat-arrow" aria-expanded="false" aria-controls="cookieCatDetailAnalytics" aria-label="Maggiori informazioni sui cookie di analisi">&gt;</button>
-        <label class="cookie-toggle-row">
-          <span><span class="cookie-label-float">Analisi - Per la massima privacy, tienila disattivata.</span><span class="cookie-label-docked">Analisi (Google Analytics)</span> <span class="cookie-toggle-status" id="cookieStatusAnalytics"></span></span>
-          <input type="checkbox" id="cookieToggleAnalytics">
-        </label>
-      </div>
-      <p class="cookie-cat-detail" id="cookieCatDetailAnalytics" hidden>Questo ci permette di migliorare l'esperienza utente ricevendo dati preziosi tramite (Google Analytics) su come gli utenti navigano nel nostro sito. Se desideri restare completamente anonimo, ti consigliamo di disattivare questa opzione.</p>
-    </div>
     <div class="cookie-cat" hidden>
       <div class="cookie-cat-row">
         <button type="button" class="cookie-cat-arrow" aria-expanded="false" aria-controls="cookieCatDetailAdvertising" aria-label="Maggiori informazioni sui cookie pubblicitari">&gt;</button>
@@ -2626,26 +2602,6 @@ footer a{
   } catch (e) { /* sessionStorage unavailable */ }
 })();
 
-/* GA4 click tracking — this page doesn't load shared/site.js (own inline
-   JS instead, see the note near the footer's getting-started links above),
-   so it keeps its own copy of the same data-ga-event delegate pattern
-   rather than sharing the one in site.js. Card open/read-more clicks derive
-   their tool slug from the card's own second class (e.g. "card convert" ->
-   "convert") instead of hand-tagging all 9 cards individually. */
-document.addEventListener("click", (e) => {
-  const cardOpen = e.target.closest(".card-open, .card-readmore");
-  if (cardOpen){
-    const card = cardOpen.closest(".card");
-    const tool = card ? card.classList[1] : undefined;
-    gtag("event", cardOpen.classList.contains("card-readmore") ? "homepage_card_readmore" : "homepage_card_open", { tool });
-    return;
-  }
-  const footerLink = e.target.closest(".footer-dash-link");
-  if (footerLink){
-    gtag("event", "footer_nav_click", { destination: footerLink.getAttribute("href") });
-  }
-});
-
 /* Intro terminal glitch lines: each character sits in a fixed-width slot
    so text never reflows. Two lines animate independently. Not started on
    load — kicks in once the visitor clicks reveal (see below). */
@@ -2905,11 +2861,10 @@ document.querySelectorAll(".engine-status-glitch").forEach((el, lineIndex) => {
    (Consent Mode starts denied in <head>). */
 (function(){
   const banner = document.getElementById("cookieBanner");
-  const analyticsToggle = document.getElementById("cookieToggleAnalytics");
   const advertisingToggle = document.getElementById("cookieToggleAdvertising");
   const acceptAllBtn = document.getElementById("cookieBannerAcceptAll");
   const saveBtn = document.getElementById("cookieBannerSave");
-  if (!banner || !analyticsToggle || !advertisingToggle || !acceptAllBtn || !saveBtn) return;
+  if (!banner || !advertisingToggle || !acceptAllBtn || !saveBtn) return;
 
   /* Labels natively toggle their checkbox on any click within them —
      restrict that to the checkbox itself so the row text isn't a
@@ -2970,15 +2925,6 @@ document.querySelectorAll(".engine-status-glitch").forEach((el, lineIndex) => {
     } catch (e) { return null; }
   }
 
-  function applyConsent(prefs){
-    gtag("consent", "update", {
-      analytics_storage: prefs.analytics ? "granted" : "denied",
-      ad_storage: prefs.advertising ? "granted" : "denied",
-      ad_user_data: prefs.advertising ? "granted" : "denied",
-      ad_personalization: prefs.advertising ? "granted" : "denied"
-    });
-  }
-
   const savedNotice = document.getElementById("cookieBannerSaved");
   let savedNoticeTimer = null;
 
@@ -2999,7 +2945,6 @@ document.querySelectorAll(".engine-status-glitch").forEach((el, lineIndex) => {
   }
 
   function savePrefs(prefs){
-    applyConsent(prefs);
     try { localStorage.setItem("bc-cookie-consent", JSON.stringify(prefs)); } catch (e) { /* storage unavailable */ }
     refreshConsentState();
     /* Docked banner is page content, so it stays put — show a
@@ -3012,7 +2957,6 @@ document.querySelectorAll(".engine-status-glitch").forEach((el, lineIndex) => {
   }
 
   /* "...enabled" / "...disabled" readout per category. */
-  const analyticsStatus = document.getElementById("cookieStatusAnalytics");
   const advertisingStatus = document.getElementById("cookieStatusAdvertising");
 
   function statusText(allowed){
@@ -3022,13 +2966,13 @@ document.querySelectorAll(".engine-status-glitch").forEach((el, lineIndex) => {
   /* "Accept All" becomes "Disable all" once everything's on, flips back
      once all are off; a partial selection keeps "Accept All". */
   function renderActionButton(){
-    const allOn = analyticsToggle.checked && advertisingToggle.checked;
+    const allOn = advertisingToggle.checked;
     acceptAllBtn.textContent = allOn ? "Disable all" : "Accept All";
     acceptAllBtn.classList.toggle("is-disable-all", allOn);
   }
 
   function renderStatuses(){
-    [[analyticsStatus, analyticsToggle], [advertisingStatus, advertisingToggle]].forEach(([out, input]) => {
+    [[advertisingStatus, advertisingToggle]].forEach(([out, input]) => {
       if (!out) return;
       out.textContent = statusText(input.checked);
       out.classList.toggle("is-allowed", input.checked);
@@ -3038,14 +2982,12 @@ document.querySelectorAll(".engine-status-glitch").forEach((el, lineIndex) => {
 
   function syncTogglesFromSaved(){
     const current = readSaved() || { analytics: false, advertising: false };
-    analyticsToggle.checked = !!current.analytics;
     advertisingToggle.checked = !!current.advertising;
     renderStatuses();
   }
 
   const saved = readSaved();
   if (saved){
-    applyConsent(saved);
     syncTogglesFromSaved();
   } else {
     banner.hidden = false;
@@ -3063,25 +3005,23 @@ document.querySelectorAll(".engine-status-glitch").forEach((el, lineIndex) => {
     const isDocked = banner.classList.contains("docked");
     const alreadyChose = !banner.classList.contains("needs-consent");
     if (isDocked && alreadyChose){
-      savePrefs({ analytics: analyticsToggle.checked, advertising: advertisingToggle.checked });
+      savePrefs({ advertising: advertisingToggle.checked });
     }
   }
 
-  analyticsToggle.addEventListener("change", onToggleChange);
   advertisingToggle.addEventListener("change", onToggleChange);
 
   acceptAllBtn.addEventListener("click", () => {
     /* Acts as "allow all" unless everything's already on, in which case
        it shows "Disable all" and turns everything off instead. */
-    const turnOn = !(analyticsToggle.checked && advertisingToggle.checked);
-    analyticsToggle.checked = turnOn;
+    const turnOn = !(advertisingToggle.checked);
     advertisingToggle.checked = turnOn;
     renderStatuses();
-    savePrefs({ analytics: turnOn, advertising: turnOn });
+    savePrefs({ advertising: turnOn });
   });
 
   saveBtn.addEventListener("click", () => {
-    savePrefs({ analytics: analyticsToggle.checked, advertising: advertisingToggle.checked });
+    savePrefs({ advertising: advertisingToggle.checked });
   });
 
   /* Mobile has no docked panel — Cookies page gets a plain button that
@@ -3240,15 +3180,6 @@ function gotoPage(name){
     }
   } catch (e) {
     /* file:// pages can block pushState — tab switching still works */
-  }
-
-  /* SPA routing never reloads the page, so GA4's automatic pageview
-     (fired once on initial load) misses these — send one manually. */
-  if (typeof gtag === "function"){
-    gtag("event", "page_view", {
-      page_path: path,
-      page_title: document.title
-    });
   }
 
   /* Same problem for AdSense: Auto ads only scans the DOM once on
@@ -3668,6 +3599,6 @@ if (VALID_PAGES.includes(startPage)) {
 
 </div>
 <script src="/shared/report.js?v=31" defer></script>
-<script src="/shared/anon-prompt.js?v=31" defer></script>
+<script src="/shared/anon-prompt.js?v=39" defer></script>
 </body>
 </html>

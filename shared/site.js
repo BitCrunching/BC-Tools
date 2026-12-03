@@ -129,7 +129,6 @@ document.addEventListener("click", (e) => {
   const gotoEl = e.target.closest("[data-goto]");
   if (gotoEl){
     e.preventDefault();
-    if (typeof gtag === "function") gtag("event", "nav_click", { destination: gotoEl.dataset.goto });
     const target = bcLangPath(SITE_PATH_MAP[gotoEl.dataset.goto] || "/");
     location.href = target;
     return;
@@ -142,28 +141,6 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   const art = document.getElementById(link.getAttribute("href").slice(1));
   if (art) art.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-/* ===== GA4 click tracking ===== */
-/* Any element (anywhere on the site) can opt into GA4 click tracking by
-   adding data-ga-event="<event_name>" — optionally data-ga-<param>="value"
-   for extra event params (e.g. data-ga-tool="convert"). One delegated
-   listener covers every current and future button; no per-tool JS needed.
-   gtag() itself is defined per-page (each page's own <head> snippet), so
-   this only fires when it exists. */
-document.addEventListener("click", (e) => {
-  const footerLink = e.target.closest(".footer-dash-link");
-  if (footerLink && typeof gtag === "function"){
-    gtag("event", "footer_nav_click", { destination: footerLink.getAttribute("href") });
-  }
-  const gaEl = e.target.closest("[data-ga-event]");
-  if (!gaEl || typeof gtag !== "function") return;
-  const params = {};
-  for (const key in gaEl.dataset){
-    if (key === "gaEvent") continue;
-    if (key.startsWith("ga")) params[key.slice(2).replace(/^./, c => c.toLowerCase())] = gaEl.dataset[key];
-  }
-  gtag("event", gaEl.dataset.gaEvent, params);
 });
 
 /* ===== downloadBlob ===== */
@@ -674,7 +651,7 @@ document.querySelectorAll(".bc-canvas-remove-btn").forEach(btn => {
 
 /* ===== Live "safe & private" check — real, not decorative: reflects
    what genuinely happened during a tool's file processing. ===== */
-const PRIVACY_CHECK_ALLOWLIST = ["google-analytics.com", "googletagmanager.com", "google.com", "doubleclick.net", "googlesyndication.com"];
+const PRIVACY_CHECK_ALLOWLIST = ["google.com", "doubleclick.net", "googlesyndication.com"];
 let privacyCheckActive = false;
 let privacyCheckExternalCount = 0;
 let privacyCheckExternalHosts = [];
@@ -744,7 +721,7 @@ function finishPrivacyCheck(badgeEl, action){
   if (!badgeEl) return;
   const actionWord = action === "convert" ? "convert" : action === "save" ? "save" : "download";
   if (privacyCheckExternalCount === 0){
-    badgeEl.textContent = "> BC_Tools_bot: " + actionWord + " local & private";
+    badgeEl.textContent = "> BC_Tools_bot: " + actionWord + " - no leaks found";
   } else {
     /* {action} names which step actually leaked, not just that one did
        — a tool with a separate convert-then-download flow (Congify)
@@ -937,11 +914,10 @@ function showNavTerminal(text){
    including /cookies/, so it's never missable. */
 (function(){
   const banner = document.getElementById("cookieBanner");
-  const analyticsToggle = document.getElementById("cookieToggleAnalytics");
   const advertisingToggle = document.getElementById("cookieToggleAdvertising");
   const acceptAllBtn = document.getElementById("cookieBannerAcceptAll");
   const saveBtn = document.getElementById("cookieBannerSave");
-  if (!banner || !analyticsToggle || !advertisingToggle || !acceptAllBtn || !saveBtn) return;
+  if (!banner || !advertisingToggle || !acceptAllBtn || !saveBtn) return;
 
   /* ===== Docked recap panel (desktop /cookies/ page only) =====
      dockContainer only exists in cookies/index.html's markup, so this
@@ -1037,21 +1013,11 @@ function showNavTerminal(text){
     } catch (e) { return null; }
   }
 
-  function applyConsent(prefs){
-    gtag("consent", "update", {
-      analytics_storage: prefs.analytics ? "granted" : "denied",
-      ad_storage: prefs.advertising ? "granted" : "denied",
-      ad_user_data: prefs.advertising ? "granted" : "denied",
-      ad_personalization: prefs.advertising ? "granted" : "denied"
-    });
-  }
-
   function refreshConsentState(){
     banner.classList.toggle("needs-consent", !readSaved());
   }
 
   function savePrefs(prefs){
-    applyConsent(prefs);
     try { localStorage.setItem("bc-cookie-consent", JSON.stringify(prefs)); } catch (e) { /* storage unavailable */ }
     refreshConsentState();
     /* The docked recap panel (desktop /cookies/ page) stays exactly as
@@ -1062,7 +1028,6 @@ function showNavTerminal(text){
     syncDockPlacement();
   }
 
-  const analyticsStatus = document.getElementById("cookieStatusAnalytics");
   const advertisingStatus = document.getElementById("cookieStatusAdvertising");
 
   function statusText(allowed){
@@ -1070,13 +1035,13 @@ function showNavTerminal(text){
   }
 
   function renderActionButton(){
-    const allOn = analyticsToggle.checked && advertisingToggle.checked;
+    const allOn = advertisingToggle.checked;
     acceptAllBtn.textContent = bcT(allOn ? "Disable all" : "Accept All");
     acceptAllBtn.classList.toggle("is-disable-all", allOn);
   }
 
   function renderStatuses(){
-    [[analyticsStatus, analyticsToggle], [advertisingStatus, advertisingToggle]].forEach(([out, input]) => {
+    [[advertisingStatus, advertisingToggle]].forEach(([out, input]) => {
       if (!out) return;
       out.textContent = statusText(input.checked);
       out.classList.toggle("is-allowed", input.checked);
@@ -1086,14 +1051,12 @@ function showNavTerminal(text){
 
   function syncTogglesFromSaved(){
     const current = readSaved() || { analytics: false, advertising: false };
-    analyticsToggle.checked = !!current.analytics;
     advertisingToggle.checked = !!current.advertising;
     renderStatuses();
   }
 
   const saved = readSaved();
   if (saved){
-    applyConsent(saved);
     syncTogglesFromSaved();
   } else {
     banner.hidden = false;
@@ -1103,15 +1066,14 @@ function showNavTerminal(text){
   syncDockPlacement(true);
 
   acceptAllBtn.addEventListener("click", () => {
-    const turnOn = !(analyticsToggle.checked && advertisingToggle.checked);
-    analyticsToggle.checked = turnOn;
+    const turnOn = !(advertisingToggle.checked);
     advertisingToggle.checked = turnOn;
     renderStatuses();
-    savePrefs({ analytics: turnOn, advertising: turnOn });
+    savePrefs({ advertising: turnOn });
   });
 
   saveBtn.addEventListener("click", () => {
-    savePrefs({ analytics: analyticsToggle.checked, advertising: advertisingToggle.checked });
+    savePrefs({ advertising: advertisingToggle.checked });
   });
 
   /* On the docked recap panel, a category checkbox auto-saves
@@ -1121,11 +1083,11 @@ function showNavTerminal(text){
      ever happens once consent already exists (see syncDockPlacement
      above), so gating on isDocked already means this never fires for
      someone who hasn't made a real choice yet. */
-  [analyticsToggle, advertisingToggle].forEach(toggle => {
+  [advertisingToggle].forEach(toggle => {
     toggle.addEventListener("change", () => {
       renderStatuses();
       if (!isDocked) return;
-      savePrefs({ analytics: analyticsToggle.checked, advertising: advertisingToggle.checked });
+      savePrefs({ advertising: advertisingToggle.checked });
     });
   });
 
@@ -1156,6 +1118,12 @@ function bcFormatFileSize(bytes){
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-open-report]")) return;
+  const report = document.getElementById("navReportBtn");
+  if (report) report.click();
+});
 
 /* Failure messages go through here: the message plus "Help us improve by
    reporting it. Squash a Bug", the link opening the header report dialog. */
@@ -1723,12 +1691,10 @@ function bcShowShareNudge(){
   shareBtn.textContent = bcT("Share with a friend");
   laterBtn.textContent = bcT("Maybe later");
 
-  const track = (name) => { if (typeof gtag === "function") gtag("event", name); };
   const close = () => { box.classList.remove("visible"); setTimeout(() => box.remove(), 250); };
 
   shareBtn.addEventListener("click", async () => {
     const url = location.origin + "/";
-    track("share_nudge_click");
     if (navigator.share){
       try { await navigator.share({ title: "BC Tools", text: bcT("Free, private tools that run in your browser. Your files never leave your device."), url }); close(); }
       catch (e) { /* cancelled */ }
@@ -1741,15 +1707,13 @@ function bcShowShareNudge(){
     } catch (e) { /* clipboard unavailable */ }
   });
   copyBtn.addEventListener("click", async () => {
-    track("share_nudge_copy");
     try {
       await navigator.clipboard.writeText(location.origin + "/");
       showNavTerminal("URL copied to clipboard");
     } catch (e) { /* clipboard unavailable */ }
   });
-  laterBtn.addEventListener("click", () => { track("share_nudge_dismiss"); close(); });
+  laterBtn.addEventListener("click", () => { close(); });
 
   document.body.appendChild(box);
   setTimeout(() => box.classList.add("visible"), 30);
-  track("share_nudge_shown");
 }
