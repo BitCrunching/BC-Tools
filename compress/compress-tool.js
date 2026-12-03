@@ -756,7 +756,7 @@
       bcDbClear(CP_DB_NAME, CP_DB_STORE);
     } catch (err){
       console.error(err);
-      status.textContent = bcT("Something went wrong during compression.");
+      bcErrorStatus(status, bcT("Something went wrong during compression."));
     } finally {
       compressBtn.disabled = files.length === 0;
       compressBtn.textContent = compressBtnIdleLabel();

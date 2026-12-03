@@ -893,7 +893,7 @@
       statusEl.textContent = bcT("Done — {0} saved.", [outName]);
     } catch (err){
       console.error(err);
-      statusEl.textContent = bcT("Couldn't render {0}. Try a smaller file or another format.", [currentName]);
+      bcErrorStatus(statusEl, bcT("Couldn't render {0}. Try a smaller file or another format.", [currentName]));
     } finally {
       finishPrivacyCheck(document.getElementById("cqPrivacyBadge"));
       downloadBtn.disabled = false;
@@ -1091,9 +1091,9 @@
     }).catch(() => {
       if (token !== loadToken) return false;
       const isVideo = VIDEO_MIME.includes(file.type) || VIDEO_EXT.test(file.name);
-      statusEl.textContent = isVideo
+      bcErrorStatus(statusEl, isVideo
         ? bcT("{0} has no sound to work with, or its audio can't be read.", [file.name])
-        : bcT("Couldn't read {0}. Make sure it's a valid audio file.", [file.name]);
+        : bcT("Couldn't read {0}. Make sure it's a valid audio file.", [file.name]));
       return false;
     });
   }

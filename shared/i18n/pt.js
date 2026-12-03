@@ -1990,5 +1990,7 @@ window.BC_I18N = {
  "{count} {word} loaded — choose an output format": "Arquivos carregados: {count} – escolha um formato de saída",
  "{names} {word} animated — Convert only outputs a single still frame, the animation won't carry over.": "Arquivos animados: {names} – o Convert só gera um único quadro estático, a animação não será mantida.",
  "{n} files weren't a supported image or PDF format and were skipped.": "{n} arquivos não eram um formato de imagem ou PDF compatível e foram ignorados.",
- "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— este PDF tem mais de 10 MB, e muitos servidores de e-mail, portais de envio e galerias o recusam. Compactar arquivo reduz as imagens dentro dele só o suficiente para ficar abaixo de 10 MB. O texto continua nítido e nada sai do seu dispositivo."
+ "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— este PDF tem mais de 10 MB, e muitos servidores de e-mail, portais de envio e galerias o recusam. Compactar arquivo reduz as imagens dentro dele só o suficiente para ficar abaixo de 10 MB. O texto continua nítido e nada sai do seu dispositivo.",
+ "Still stuck? Email {email} or {bug}.": "Ainda com problemas? Envie um e-mail para {email} ou use “{bug}”.",
+ "Email us": "Envie um e-mail"
 };

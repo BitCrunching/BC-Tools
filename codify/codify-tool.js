@@ -1557,9 +1557,11 @@ ${titlebarSvg}
       statusEl.textContent = bcT("Done.");
     } catch (err){
       console.error(err);
-      statusEl.textContent = err && err.message === "not-ready"
+      const msg = err && err.message === "not-ready"
         ? bcT("Export isn't ready yet — try again in a moment.")
         : bcT("Something went wrong generating the {0}.", [bcT(exportFormat === "svg" ? "SVG" : "image")]);
+      if (err && err.message === "not-ready") statusEl.textContent = msg;
+      else bcErrorStatus(statusEl, msg);
     } finally {
       exportBusy = false;
       setExportBtnsDisabled(codeInput.value.length === 0);

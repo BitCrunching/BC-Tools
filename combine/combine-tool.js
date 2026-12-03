@@ -779,7 +779,7 @@
 
       status.textContent = bcT("Done. Combined {0} files into one PDF.", [files.length]);
     } catch (err) {
-      status.textContent = bcT("Something went wrong combining the PDFs. Please check the files and try again.");
+      bcErrorStatus(status, bcT("Something went wrong combining the PDFs. Please check the files and try again."));
     } finally {
       combineBtn.disabled = files.length === 0;
       finishPrivacyCheck(document.getElementById("cbPrivacyBadge"));

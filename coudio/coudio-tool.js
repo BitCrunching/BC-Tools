@@ -780,7 +780,7 @@
          forever, never actually reacting to a failed conversion. */
       entry.row.classList.add("cd-file-row-error");
       entry.row.title = bcT("Couldn't convert \"{0}\" — it may not be a valid or supported audio/video file.", [entry.file.name]) + `\n(${err.message || err})`;
-      statusEl.textContent = bcT("Couldn't convert {0}. Make sure it's a valid audio or video file.", [entry.file.name]);
+      bcErrorStatus(statusEl, bcT("Couldn't convert {0}. Make sure it's a valid audio or video file.", [entry.file.name]));
     } finally {
       finishPrivacyCheck(document.getElementById("cdPrivacyBadge"));
       btn.disabled = false;

@@ -1990,5 +1990,7 @@ window.BC_I18N = {
  "{count} {word} loaded — choose an output format": "{count}個を読み込みました：出力形式を選択してください",
  "{names} {word} animated — Convert only outputs a single still frame, the animation won't carry over.": "{names}はアニメーションです。Convertは静止画1枚しか出力しないため、アニメーションは引き継がれません。",
  "{n} files weren't a supported image or PDF format and were skipped.": "{n}個のファイルが対応していない画像またはPDF形式だったため、スキップされました。",
- "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— このPDFは10 MBを超えており、多くのメールサーバー、アップロードポータル、ギャラリーで拒否されます。ファイルを圧縮は、10 MB未満に収まるよう中の画像を必要なだけ縮小します。テキストは鮮明なままで、データがデバイスの外に出ることはありません。"
+ "— this PDF is over 10 MB, which many email servers, upload portals and galleries reject. Compress file shrinks the images inside it just enough to get under 10 MB. Text stays sharp, nothing leaves your device.": "— このPDFは10 MBを超えており、多くのメールサーバー、アップロードポータル、ギャラリーで拒否されます。ファイルを圧縮は、10 MB未満に収まるよう中の画像を必要なだけ縮小します。テキストは鮮明なままで、データがデバイスの外に出ることはありません。",
+ "Still stuck? Email {email} or {bug}.": "解決しませんか？{email} にメールするか、「{bug}」から報告してください。",
+ "Email us": "メールで連絡"
 };
