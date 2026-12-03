@@ -9,7 +9,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=17";
+  css.href = "/shared/anon-prompt.css?v=18";
   document.head.appendChild(css);
   document.documentElement.classList.add("bc-anon-open");
 
@@ -21,8 +21,8 @@
   box.setAttribute("aria-labelledby", "bcAnonTitle");
   box.innerHTML =
     '<h2 class="bc-anon-title" id="bcAnonTitle"></h2>' +
-    '<p class="bc-anon-text"></p>' +
-    '<div class="bc-anon-foot">' +
+    '<div class="bc-anon-row">' +
+      '<p class="bc-anon-text"></p>' +
       '<button type="button" class="bc-anon-stay bc-hover-fill bc-hover-fill--primary bc-icon-btn"></button>' +
     '</div>';
   box.querySelector(".bc-anon-title").textContent = t("You are now on 100% anonymous site!");
@@ -50,7 +50,7 @@
   });
 
   const go = box.querySelector(".bc-anon-stay");
-  go.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  go.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   go.title = t("Let's get started");
   go.setAttribute("aria-label", t("Let's get started"));
   document.body.appendChild(box);
