@@ -27,7 +27,7 @@
   document.head.appendChild(early);
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=182";
+  css.href = "/shared/anon-prompt.css?v=190";
   document.head.appendChild(css);
   root.classList.add("bc-anon-open");
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -39,7 +39,7 @@
   box.innerHTML =
     '<div class="bc-anon-band"></div>' +
     '<div class="bc-anon-window"></div>' +
-    '<div class="bc-anon-sys">System Settings</div>' +
+    '<div class="bc-anon-sys">' + t("System Settings") + '</div>' +
     '<div class="bc-anon-row">' +
     '<div class="bc-anon-main">' +
       '<div class="bc-anon-stepno"></div>' +
@@ -89,7 +89,7 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
   sceneA.innerHTML = SVG_OPEN.replace("VB", "0 0 400 110") +
       '<g><rect x="20" y="28" width="84" height="50" rx="0"/><rect x="27" y="35" width="70" height="36" rx="0" stroke="none" fill="currentColor" opacity=".12"/><path d="M62 78 V90 M42 94 H82"/></g>' +
       '<g><rect x="296" y="22" width="56" height="16" rx="0"/><rect x="296" y="42" width="56" height="16" rx="0"/><rect x="296" y="62" width="56" height="16" rx="0"/><circle cx="306" cy="30" r="1.6" fill="currentColor" stroke="none"/><circle cx="306" cy="50" r="1.6" fill="currentColor" stroke="none"/><circle cx="306" cy="70" r="1.6" fill="currentColor" stroke="none"/></g>' +
-      '<g class="bc-anon-t" opacity=".7"><text x="62" y="108" text-anchor="middle">PC</text><text x="324" y="92" text-anchor="middle">SERVER</text></g>' +
+      '<g class="bc-anon-t" opacity=".7"><text x="62" y="108" text-anchor="middle">PC</text><text x="324" y="92" text-anchor="middle">' + t("SERVER") + '</text></g>' +
       '<g opacity=".55" stroke-dasharray="4 5"><path d="M118 28 H278"/><path d="M122 92 H282"/></g>' +
       '<g opacity=".55"><path d="M272 22 L280 28 L272 34"/><path d="M128 86 L120 92 L128 98"/></g>' +
       '<g class="bc-anon-a-file bc-anon-a-jpg"><rect x="112" y="40" width="24" height="30" rx="0" fill="#3FBFE8" stroke="none"/><text x="124" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="#1a1a1a" stroke="none">JPG</text></g>' +
@@ -101,7 +101,7 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
   sceneB.className = "bc-anon-scene bc-anon-scene-b";
   sceneB.setAttribute("aria-hidden", "true");
   sceneB.innerHTML = SVG_OPEN.replace("VB", "0 0 400 130") +
-      '<g class="bc-anon-t" opacity=".7"><text x="200" y="128" text-anchor="middle">LOCAL PC</text></g>' +
+      '<g class="bc-anon-t" opacity=".7"><text x="200" y="128" text-anchor="middle">' + t("LOCAL PC") + '</text></g>' +
       '<g><rect x="140" y="8" width="120" height="80" rx="0"/><rect class="bc-anon-b-screen" x="148" y="16" width="104" height="64" rx="0" stroke="none" fill="currentColor"/><path d="M200 88 V102 M170 108 H230"/></g>' +
       '<g class="bc-anon-b-barwrap"><rect x="162" y="68" width="76" height="4" rx="0" stroke="none" fill="currentColor" opacity=".25"/><rect class="bc-anon-b-bar" x="162" y="68" width="76" height="4" rx="0" stroke="none" fill="#16a34a"/></g>' +
       '<g class="bc-anon-b-jpg"><rect x="188" y="26" width="24" height="30" rx="0" fill="#3FBFE8" stroke="none"/><text x="200" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#1a1a1a" stroke="none">JPG</text></g>' +
@@ -115,9 +115,10 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
   sceneC.innerHTML = SVG_OPEN.replace("VB", "0 0 400 110") +
       '<g>' +
       '<rect x="96" y="4" width="208" height="102" rx="0"/><path d="M96 20 H304" stroke-width="2"/><circle cx="108" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="116" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="124" cy="12" r="1.8" fill="currentColor" stroke="none"/>' +
-      '<g opacity=".3" stroke-width="3"><path d="M112 60 H200"/><path d="M112 70 H176"/></g>' +
-      '<g class="bc-anon-c-ad"><rect x="110" y="26" width="180" height="24" rx="0" fill="#F6D44A" stroke="none"/><text x="122" y="42" font-size="10" font-weight="700" fill="#1a1a1a" stroke="none">SALE -50%</text><rect x="254" y="31" width="26" height="14" rx="0" fill="#1a1a1a" stroke="none"/><text x="267" y="41" text-anchor="middle" font-size="8" font-weight="700" fill="#F6D44A" stroke="none">AD</text></g>' +
-      '<g class="bc-anon-c-cookie"><rect x="110" y="72" width="180" height="28" rx="0" fill="currentColor" fill-opacity=".14" stroke-width="2"/><circle cx="128" cy="86" r="9" fill="#c98b4b" stroke="none"/><circle cx="125" cy="83" r="1.6" fill="#5b3a1a" stroke="none"/><circle cx="131" cy="85" r="1.6" fill="#5b3a1a" stroke="none"/><circle cx="127" cy="90" r="1.6" fill="#5b3a1a" stroke="none"/><path d="M144 82 H206 M144 90 H190" stroke-width="2.5" opacity=".5"/><rect x="240" y="79" width="40" height="14" rx="0" fill="#16a34a" stroke="none"/></g>' +
+      '<rect x="116" y="32" width="168" height="62" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/>' +
+      '<g stroke-width="2.5"><path d="M187 45 H206 L213 52 V81 H187 Z"/><path d="M206 45 V52 H213"/><path d="M193 62 H207 M193 71 H207"/></g>' +
+      '<g class="bc-anon-c-ad"><rect x="110" y="26" width="180" height="24" rx="0" fill="#F6D44A" stroke="none"/><text x="122" y="42" font-size="10" font-weight="700" fill="#1a1a1a" stroke="none">' + t("SALE -50%") + '</text><rect x="254" y="31" width="26" height="14" rx="0" fill="#1a1a1a" stroke="none"/><text x="267" y="41" text-anchor="middle" font-size="8" font-weight="700" fill="#F6D44A" stroke="none">AD</text></g>' +
+      '<g class="bc-anon-c-cookie"><rect x="110" y="72" width="180" height="28" rx="0" style="fill:#45282f" stroke-width="2"/><circle cx="128" cy="86" r="9" fill="#c98b4b" stroke="none"/><circle cx="125" cy="83" r="1.6" fill="#5b3a1a" stroke="none"/><circle cx="131" cy="85" r="1.6" fill="#5b3a1a" stroke="none"/><circle cx="127" cy="90" r="1.6" fill="#5b3a1a" stroke="none"/><text x="146" y="90" font-size="11" font-weight="700" fill="currentColor" stroke="none">' + t("Cookies") + '</text><rect x="240" y="79" width="40" height="14" rx="0" fill="#16a34a" stroke="none"/></g>' +
       '</g>' +
       '<g class="bc-anon-c-stream" fill="#f97316" stroke="none">' +
         '<circle class="bc-anon-c-dot" cx="98" cy="38" r="3.2" style="--dx:-36px;--dy:15px;--d:0s"/>' +
@@ -134,6 +135,17 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
       '<g transform="translate(354 90)"><g class="bc-anon-c-villain" style="--d:0.6s" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-16" width="34" height="25" rx="0" fill="#e11d48" stroke="#e11d48" stroke-width="2.6"/><g fill="#fff" stroke="#fff" stroke-width="1.4"><circle cx="0" cy="-3.5" r="3.6" stroke="none"/><path d="M3.1 -1.7 L5.5 -0.7"/><circle cx="5.5" cy="-0.7" r="1.2" stroke="none"/><path d="M1.3 0.1 L2.3 2.5"/><circle cx="2.3" cy="2.5" r="1.2" stroke="none"/><path d="M-1.3 0.1 L-2.3 2.5"/><circle cx="-2.3" cy="2.5" r="1.2" stroke="none"/><path d="M-3.1 -1.7 L-5.5 -0.7"/><circle cx="-5.5" cy="-0.7" r="1.2" stroke="none"/><path d="M-3.1 -4.3 L-5.5 -5.3"/><circle cx="-5.5" cy="-5.3" r="1.2" stroke="none"/><path d="M-1.3 -6.1 L-2.3 -8.5"/><circle cx="-2.3" cy="-8.5" r="1.2" stroke="none"/><path d="M1.3 -6.1 L2.3 -8.5"/><circle cx="2.3" cy="-8.5" r="1.2" stroke="none"/><path d="M3.1 -4.3 L5.5 -5.3"/><circle cx="5.5" cy="-5.3" r="1.2" stroke="none"/></g><path d="M0 11 V16 M-8 17 H8" fill="none" stroke="#e11d48" stroke-width="2.6"/></g></g>' +
     '</svg>';
   box.appendChild(sceneC);
+
+  const sceneE = document.createElement("div");
+  sceneE.className = "bc-anon-scene bc-anon-scene-e";
+  sceneE.setAttribute("aria-hidden", "true");
+  sceneE.innerHTML = SVG_OPEN.replace("VB", "0 0 400 130") +
+      '<rect x="96" y="4" width="208" height="102"/><path d="M96 20 H304" stroke-width="2"/><g fill="currentColor" stroke="none"><circle cx="108" cy="12" r="1.8"/><circle cx="116" cy="12" r="1.8"/><circle cx="124" cy="12" r="1.8"/></g>' +
+      '<rect x="116" y="32" width="168" height="62" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/>' +
+      '<g class="bc-anon-e-file" stroke-width="2.5"><path d="M187 45 H206 L213 52 V81 H187 Z"/><path d="M206 45 V52 H213"/><path d="M193 62 H207 M193 71 H207"/></g>' +
+      '<g class="bc-anon-t" opacity=".7"><text x="200" y="124" text-anchor="middle">' + t("CLEAN PAGE") + '</text></g>' +
+    '</svg>';
+  box.appendChild(sceneE);
 
   const sceneD = document.createElement("div");
   sceneD.className = "bc-anon-scene bc-anon-scene-d";
@@ -162,10 +174,10 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
   const textEl = box.querySelector(".bc-anon-text");
   const stepTexts = [
     "",
-    t("Introducing The Creative Hub..."),
+    t("Introducing The Creative Hub... All tools you will ever need in one place"),
     t("Everything is processed locally on your device using its hardware. No server is used.\nWe use local memory to save your preferences exactly like light/dark toggle on the right."),
     t("Everybody can use our tools for free while keeping your privacy information safe."),
-    t("Help us improve by reporting bugs, ideas and feedback.")
+    t("Tell us how you enjoy our site. Share your ideas and feedback.")
   ];
   function setText(step){ textEl.textContent = stepTexts[step]; }
   const discordLink = box.querySelector(".bc-anon-discord");
@@ -319,7 +331,7 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
     }
     if (title.scrollWidth > avail) title.style.whiteSpace = "normal";
   }
-  const titles = ["First select preferred language:", t("Setting a new standard for creators!"), t("Your privacy comes first!"), t("No advertisement & No cookies!"), t("Your support is appreciated.")];
+  const titles = [t("First select preferred language:"), t("Setting a new standard for creators!"), t("Your privacy comes first!"), t("No advertisement & No cookies!"), t("Your support is appreciated.")];
   let step = 0;
   let sliding = false;
   const STEP_STORE = "bc-anon-step";
@@ -419,7 +431,7 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
   const STEP_KEY = { 1: "lang", 3: "theme", 4: "share" };
   function render(){
     box.dataset.step = step;
-    box.querySelector(".bc-anon-stepno").textContent = "SETUP [" + (step + 1) + "/" + titles.length + "]";
+    box.querySelector(".bc-anon-stepno").textContent = t("Setup").toUpperCase() + " [" + (step + 1) + "/" + titles.length + "]";
     try { localStorage.setItem(STEP_STORE, step); } catch (e) { /* storage unavailable */ }
     setText(step);
     title.textContent = titles[step];

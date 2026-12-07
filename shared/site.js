@@ -130,7 +130,7 @@ function bcNavSiblingSlide(leaving){
   if (!exitGroup || !exitGroup.getBoundingClientRect().width) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const nav = exitGroup.closest(".site-nav");
-  const shift = exitGroup.getBoundingClientRect().width + parseFloat(getComputedStyle(exitGroup).marginLeft || 0);
+  const shift = exitGroup.getBoundingClientRect().width + parseFloat(getComputedStyle(exitGroup).marginLeft || 0) + parseFloat(getComputedStyle(exitGroup.parentElement).columnGap || 0);
   const away = "translateX(" + shift + "px)";
   const timing = leaving
     ? { duration: 320, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }
