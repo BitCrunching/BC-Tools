@@ -27,7 +27,7 @@
   document.head.appendChild(early);
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/anon-prompt.css?v=190";
+  css.href = "/shared/anon-prompt.css?v=199";
   document.head.appendChild(css);
   root.classList.add("bc-anon-open");
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -175,7 +175,7 @@ const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JP
   const stepTexts = [
     "",
     t("Introducing The Creative Hub... All tools you will ever need in one place"),
-    t("Everything is processed locally on your device using its hardware. No server is used.\nWe use local memory to save your preferences exactly like light/dark toggle on the right."),
+    t("Everything is processed locally on your device using its hardware. No server is used."),
     t("Everybody can use our tools for free while keeping your privacy information safe."),
     t("Tell us how you enjoy our site. Share your ideas and feedback.")
   ];

@@ -810,7 +810,7 @@ window.BC_I18N = {
  "Every video is saved as an MP4, whatever format you started with.": "처음 형식이 무엇이든 모든 동영상은 MP4로 저장됩니다.",
  "Everybody can use our tools for free while keeping your privacy information safe.": "누구나 무료로 도구를 사용할 수 있고 개인정보는 안전하게 지켜집니다.",
  "Everything above is about EXIF data embedded in photos — GPS, camera model, timestamps. SVG files don't have EXIF at all, since they're not photos; they're XML text describing shapes. But design tools embed their own kind of hidden metadata into an SVG, and Cleanly detects and strips that too when you drop one in.": "위의 내용은 모두 사진에 내장된 EXIF 데이터(GPS, 카메라 모델, 타임스탬프)에 관한 것입니다. SVG 파일은 사진이 아니라 도형을 설명하는 XML 텍스트이므로 EXIF가 전혀 없습니다. 하지만 디자인 도구는 SVG에 자체적인 종류의 숨겨진 메타데이터를 넣고, Cleanly는 SVG를 놓았을 때 그것도 감지해 제거합니다.",
- "Everything is processed locally on your device using its hardware. No server is used.\nWe use local memory to save your preferences exactly like light/dark toggle on the right.": "모든 작업은 사용자 기기의 하드웨어로 처리되며 서버는 사용하지 않습니다.\n오른쪽의 라이트/다크 전환 같은 설정은 로컬 저장소에 저장됩니다.",
+ "Everything is processed locally on your device using its hardware. No server is used.": "모든 작업은 사용자 기기의 하드웨어로 처리되며 서버는 사용하지 않습니다.",
  "Everything okay?": "괜찮으신가요?",
  "Everything runs in your browser. Nothing is uploaded. Continue where you left off keeps your last file and settings on this device only, and clicking the red cross clears them.": "모든 작업은 브라우저에서 실행됩니다. 아무것도 업로드되지 않습니다. 중단한 곳에서 이어서 하기는 마지막 파일과 설정을 이 기기에만 저장하며, 빨간 X를 클릭하면 지워집니다.",
  "Everything should be within reach — no worm holes, no locked tools, just fast and reliable tools that work for everyone. Paid options will only ever make them easier, never required.": "모든 것이 손 닿는 곳에 — 웜홀도, 잠긴 도구도 없이, 누구에게나 작동하는 빠르고 믿을 수 있는 도구만. 유료 옵션은 도구를 더 편하게 만들 뿐, 결코 필수가 되지 않습니다.",

@@ -810,7 +810,7 @@ window.BC_I18N = {
  "Every video is saved as an MP4, whatever format you started with.": "元の形式に関係なく、すべての動画はMP4として保存されます。",
  "Everybody can use our tools for free while keeping your privacy information safe.": "どなたでも無料で使え、プライバシー情報は安全に守られます。",
  "Everything above is about EXIF data embedded in photos — GPS, camera model, timestamps. SVG files don't have EXIF at all, since they're not photos; they're XML text describing shapes. But design tools embed their own kind of hidden metadata into an SVG, and Cleanly detects and strips that too when you drop one in.": "上記はすべて、写真に埋め込まれたEXIFデータ（GPS、カメラモデル、タイムスタンプ）に関する話です。SVGファイルは写真ではなく、図形を記述したXMLテキストなので、EXIFがそもそもありません。しかしデザインツールは独自の種類の隠れたメタデータをSVGに埋め込むことがあり、Cleanlyはドロップされたときにそれも検出して削除します。",
- "Everything is processed locally on your device using its hardware. No server is used.\nWe use local memory to save your preferences exactly like light/dark toggle on the right.": "すべてお使いの端末のハードウェアで処理します。サーバーは使いません。\n右のライト／ダーク切り替えのような設定は、端末内に保存されます。",
+ "Everything is processed locally on your device using its hardware. No server is used.": "すべてお使いの端末のハードウェアで処理します。サーバーは使いません。",
  "Everything okay?": "大丈夫ですか？",
  "Everything runs in your browser. Nothing is uploaded. Continue where you left off keeps your last file and settings on this device only, and clicking the red cross clears them.": "すべてお使いのブラウザー内で動作します。何もアップロードされません。「前回の続きから再開」は最後のファイルと設定をこの端末にだけ保存し、赤い×をクリックすると消去されます。",
  "Everything should be within reach — no worm holes, no locked tools, just fast and reliable tools that work for everyone. Paid options will only ever make them easier, never required.": "すべてが手の届くところに — ワームホールも、ロックされたツールもなく、誰にとっても使える、速くて信頼できるツールだけ。有料オプションはツールをより使いやすくするだけで、必須になることはありません。",
