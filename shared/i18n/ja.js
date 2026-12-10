@@ -1983,7 +1983,7 @@ window.BC_I18N = {
  "You may not copy, scrape, mirror, reverse-engineer, or redistribute our underlying source code or core assets without explicit written permission.": "明示的な書面による許可なく、当社の基盤となるソースコードまたはコア資産をコピー、スクレイピング、ミラーリング、リバースエンジニアリング、再配布することはできません。",
  "You may use our tools for personal or commercial creative projects.": "当社のツールは、個人または商用のクリエイティブプロジェクトにご利用いただけます。",
  "Your feedback": "フィードバック",
- "Your feedback is crucial.": "皆さまの声が大切です。",
+ "Your feedback is crucial to us.": "皆さまの声は私たちにとって大切です。",
  "Your files are never uploaded to our servers. We do not collect, view, store, or possess any content or files you process through our tools.": "お客様のファイルが当社のサーバーにアップロードされることは一切ありません。当社のツールで処理されたコンテンツやファイルを、収集、閲覧、保存、または所有することはありません。",
  "Your files are never uploaded to our servers. We do not collect, view, store, sell or possess any content or files you process through our tools.": "お客様のファイルが当社のサーバーにアップロードされることは一切ありません。当社のツールで処理されたコンテンツやファイルを、収集、閲覧、保存、販売、または所有することはありません。",
  "Your files show up below once picked — check them before compressing, and remove any you don't need.": "選択したファイルは下に表示されます。圧縮する前に確認して、不要なものは削除してください。",

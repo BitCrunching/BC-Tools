@@ -1983,7 +1983,7 @@ window.BC_I18N = {
  "You may not copy, scrape, mirror, reverse-engineer, or redistribute our underlying source code or core assets without explicit written permission.": "Je mag onze onderliggende broncode of kernmiddelen niet kopiëren, scrapen, spiegelen, reverse-engineeren of herdistribueren zonder uitdrukkelijke schriftelijke toestemming.",
  "You may use our tools for personal or commercial creative projects.": "Je mag onze tools gebruiken voor persoonlijke of commerciële creatieve projecten.",
  "Your feedback": "Je feedback",
- "Your feedback is crucial.": "Jouw feedback is onmisbaar.",
+ "Your feedback is crucial to us.": "Jouw feedback is voor ons onmisbaar.",
  "Your files are never uploaded to our servers. We do not collect, view, store, or possess any content or files you process through our tools.": "Je bestanden worden nooit naar onze servers geüpload. We verzamelen, bekijken, bewaren of bezitten geen inhoud of bestanden die je met onze tools verwerkt.",
  "Your files are never uploaded to our servers. We do not collect, view, store, sell or possess any content or files you process through our tools.": "Je bestanden worden nooit naar onze servers geüpload. We verzamelen, bekijken, bewaren, verkopen of bezitten geen inhoud of bestanden die je met onze tools verwerkt.",
  "Your files show up below once picked — check them before compressing, and remove any you don't need.": "Je bestanden verschijnen hieronder zodra ze zijn gekozen. Controleer ze voordat je comprimeert en verwijder wat je niet nodig hebt.",
