@@ -125,12 +125,65 @@ const SITE_PATH_MAP = {
   gif: "/congify/"
 };
 
+function bcNavSiblingSlide(leaving){
+  const exitGroup = document.querySelector(".nav-right > .nav-exit-group");
+  if (!exitGroup || !exitGroup.getBoundingClientRect().width) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const nav = exitGroup.closest(".site-nav");
+  const shift = exitGroup.getBoundingClientRect().width + parseFloat(getComputedStyle(exitGroup).marginLeft || 0) + parseFloat(getComputedStyle(exitGroup.parentElement).columnGap || 0);
+  const away = "translateX(" + shift + "px)";
+  const timing = leaving
+    ? { duration: 320, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }
+    : { duration: 450, easing: "cubic-bezier(.45,0,.2,1)" };
+  const frames = (fade) => leaving
+    ? [{ transform: "none", opacity: 1 }, { transform: away, opacity: fade ? 0 : 1 }]
+    : [{ transform: away, opacity: fade ? 0 : 1 }, { transform: "none", opacity: 1 }];
+  nav.classList.add("bc-nav-sliding");
+  [...exitGroup.parentElement.children].forEach(el => {
+    el.animate(frames(el === exitGroup), timing);
+  });
+  setTimeout(() => nav.classList.remove("bc-nav-sliding"), timing.duration + 50);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(() => bcNavSiblingSlide(false), 0));
+else setTimeout(() => bcNavSiblingSlide(false), 0);
+
+/* Leaving by browser Back or a link can't be delayed, so the homepage plays
+   the slide-out on arrival (shared/anon-prompt.js reads this flag). */
+const BC_NAV_EXIT = "bc-nav-exit";
+function bcVisibleExitGroup(){
+  const group = document.querySelector(".nav-right > .nav-exit-group");
+  return group && group.getBoundingClientRect().width ? group : null;
+}
+try { sessionStorage.removeItem(BC_NAV_EXIT); } catch(e){ /* unavailable */ }
+window.addEventListener("pagehide", () => {
+  const group = bcVisibleExitGroup();
+  if (!group || group.classList.contains("bc-leaving")) return;
+  try { sessionStorage.setItem(BC_NAV_EXIT, "1"); } catch(e){ /* unavailable */ }
+});
+/* A page restored by Back/Forward still holds its slid-out buttons. */
+window.addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  try { sessionStorage.removeItem(BC_NAV_EXIT); } catch(err){ /* unavailable */ }
+  const group = document.querySelector(".nav-right > .nav-exit-group");
+  if (!group) return;
+  group.classList.remove("bc-leaving");
+  [...group.parentElement.children].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  bcNavSiblingSlide(false);
+});
+
 document.addEventListener("click", (e) => {
   const gotoEl = e.target.closest("[data-goto]");
   if (gotoEl){
     e.preventDefault();
-    if (typeof gtag === "function") gtag("event", "nav_click", { destination: gotoEl.dataset.goto });
     const target = bcLangPath(SITE_PATH_MAP[gotoEl.dataset.goto] || "/");
+    const exitGroup = gotoEl.closest(".nav-exit-group") || (gotoEl.classList.contains("site-nav-brand") ? bcVisibleExitGroup() : null);
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (exitGroup && !reduce && !exitGroup.classList.contains("bc-leaving")){
+      exitGroup.classList.add("bc-leaving");
+      bcNavSiblingSlide(true);
+      setTimeout(() => { location.href = target; }, 340);
+      return;
+    }
     location.href = target;
     return;
   }
@@ -142,28 +195,6 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   const art = document.getElementById(link.getAttribute("href").slice(1));
   if (art) art.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-/* ===== GA4 click tracking ===== */
-/* Any element (anywhere on the site) can opt into GA4 click tracking by
-   adding data-ga-event="<event_name>" — optionally data-ga-<param>="value"
-   for extra event params (e.g. data-ga-tool="convert"). One delegated
-   listener covers every current and future button; no per-tool JS needed.
-   gtag() itself is defined per-page (each page's own <head> snippet), so
-   this only fires when it exists. */
-document.addEventListener("click", (e) => {
-  const footerLink = e.target.closest(".footer-dash-link");
-  if (footerLink && typeof gtag === "function"){
-    gtag("event", "footer_nav_click", { destination: footerLink.getAttribute("href") });
-  }
-  const gaEl = e.target.closest("[data-ga-event]");
-  if (!gaEl || typeof gtag !== "function") return;
-  const params = {};
-  for (const key in gaEl.dataset){
-    if (key === "gaEvent") continue;
-    if (key.startsWith("ga")) params[key.slice(2).replace(/^./, c => c.toLowerCase())] = gaEl.dataset[key];
-  }
-  gtag("event", gaEl.dataset.gaEvent, params);
 });
 
 /* ===== downloadBlob ===== */
@@ -674,7 +705,7 @@ document.querySelectorAll(".bc-canvas-remove-btn").forEach(btn => {
 
 /* ===== Live "safe & private" check — real, not decorative: reflects
    what genuinely happened during a tool's file processing. ===== */
-const PRIVACY_CHECK_ALLOWLIST = ["google-analytics.com", "googletagmanager.com", "google.com", "doubleclick.net", "googlesyndication.com"];
+const PRIVACY_CHECK_ALLOWLIST = [];
 let privacyCheckActive = false;
 let privacyCheckExternalCount = 0;
 let privacyCheckExternalHosts = [];
@@ -743,7 +774,7 @@ function finishPrivacyCheck(badgeEl, action){
   if (!badgeEl) return;
   const actionWord = action === "convert" ? "convert" : action === "save" ? "save" : "download";
   if (privacyCheckExternalCount === 0){
-    badgeEl.textContent = "> BC_Tools_bot: " + actionWord + " local & private";
+    badgeEl.textContent = "> BC_Tools_bot: " + actionWord + " - no leaks found";
   } else {
     /* {action} names which step actually leaked, not just that one did
        — a tool with a separate convert-then-download flow (Congify)
@@ -925,218 +956,6 @@ function showNavTerminal(text){
   }
 })();
 
-/* ===== COOKIE CONSENT BANNER =====
-   Includes the "docked" panel variant for the dedicated /cookies/ page:
-   on desktop, once consent has already been given, the same banner
-   element re-parents into that page's #cookieBannerDock and renders
-   inline (position:static) as a collapsed recap panel instead of the
-   fixed floating prompt — matching the original SPA's
-   bcSyncCookieBannerPlacement() behavior. First-time visitors (no saved
-   consent yet) always get the plain floating prompt, on every page
-   including /cookies/, so it's never missable. */
-(function(){
-  const banner = document.getElementById("cookieBanner");
-  const analyticsToggle = document.getElementById("cookieToggleAnalytics");
-  const advertisingToggle = document.getElementById("cookieToggleAdvertising");
-  const acceptAllBtn = document.getElementById("cookieBannerAcceptAll");
-  const saveBtn = document.getElementById("cookieBannerSave");
-  if (!banner || !analyticsToggle || !advertisingToggle || !acceptAllBtn || !saveBtn) return;
-
-  /* ===== Docked recap panel (desktop /cookies/ page only) =====
-     dockContainer only exists in cookies/index.html's markup, so this
-     whole block is a no-op on every other page. */
-  const dockContainer = document.getElementById("cookieBannerDock");
-  const dockToggle = document.getElementById("cookieDockToggle");
-  const desktopQuery = window.matchMedia("(min-width: 769px)");
-  const bannerHomeParent = banner.parentNode;
-  const bannerHomeNext = banner.nextSibling;
-  let isDocked = false;
-
-  function applyDockPlacement(shouldDock){
-    if (shouldDock){
-      dockContainer.appendChild(banner);
-      banner.classList.add("docked");
-      banner.hidden = false;
-    } else {
-      banner.classList.remove("docked", "dock-revealed");
-      if (dockToggle) dockToggle.setAttribute("aria-expanded", "false");
-      bannerHomeParent.insertBefore(banner, bannerHomeNext);
-      banner.hidden = true;
-    }
-    isDocked = shouldDock;
-  }
-
-  function syncDockPlacement(immediate){
-    if (!dockContainer) return;
-    const shouldDock = desktopQuery.matches && !!readSaved();
-    if (shouldDock === isDocked) return;
-
-    if (immediate){
-      applyDockPlacement(shouldDock);
-      return;
-    }
-    banner.classList.add("cookie-banner-fading");
-    setTimeout(() => {
-      applyDockPlacement(shouldDock);
-      banner.classList.remove("cookie-banner-fading");
-    }, 180);
-  }
-
-  /* Docked titlebar's yellow dot: same reveal logic as the classified-
-     memory card — only visible/clickable while docked in the first
-     place (the dot itself is display:none otherwise), so no separate
-     guard needed here for the floating consent banner. One real
-     exception: if this visitor hasn't actually made a consent choice
-     yet (readSaved() below returns null), the categories/buttons are
-     the real required controls, not a fun extra — force them visible
-     regardless of the toggle rather than gating consent behind an
-     easter egg. Only returning visitors who've already chosen get the
-     hide-until-clicked treatment. Remembered across visits via
-     localStorage, same as the consent choice itself. */
-  if (dockToggle){
-    let dockRevealed = false;
-    try { dockRevealed = localStorage.getItem("bc-cookie-dock-revealed") === "1"; } catch (e) { /* storage unavailable */ }
-
-    function setDockRevealed(revealed){
-      dockRevealed = revealed;
-      banner.classList.toggle("dock-revealed", revealed || !readSaved());
-      dockToggle.setAttribute("aria-expanded", String(revealed));
-      try { localStorage.setItem("bc-cookie-dock-revealed", revealed ? "1" : "0"); } catch (e) { /* storage unavailable */ }
-    }
-    setDockRevealed(dockRevealed);
-
-    dockToggle.addEventListener("click", () => setDockRevealed(!dockRevealed));
-  }
-
-  desktopQuery.addEventListener("change", syncDockPlacement);
-
-  banner.querySelectorAll(".cookie-toggle-row").forEach(row => {
-    row.addEventListener("click", e => {
-      if (e.target.tagName !== "INPUT") e.preventDefault();
-    });
-  });
-
-  banner.querySelectorAll(".cookie-cat-arrow").forEach(arrowBtn => {
-    arrowBtn.addEventListener("click", () => {
-      const detail = document.getElementById(arrowBtn.getAttribute("aria-controls"));
-      if (!detail) return;
-      const willOpen = detail.hidden;
-      detail.hidden = !willOpen;
-      arrowBtn.setAttribute("aria-expanded", String(willOpen));
-      const cat = arrowBtn.closest(".cookie-cat");
-      if (cat) cat.classList.toggle("open", willOpen);
-    });
-  });
-
-  function readSaved(){
-    try {
-      const raw = localStorage.getItem("bc-cookie-consent");
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch (e) { return null; }
-  }
-
-  function applyConsent(prefs){
-    gtag("consent", "update", {
-      analytics_storage: prefs.analytics ? "granted" : "denied",
-      ad_storage: prefs.advertising ? "granted" : "denied",
-      ad_user_data: prefs.advertising ? "granted" : "denied",
-      ad_personalization: prefs.advertising ? "granted" : "denied"
-    });
-  }
-
-  function refreshConsentState(){
-    banner.classList.toggle("needs-consent", !readSaved());
-  }
-
-  function savePrefs(prefs){
-    applyConsent(prefs);
-    try { localStorage.setItem("bc-cookie-consent", JSON.stringify(prefs)); } catch (e) { /* storage unavailable */ }
-    refreshConsentState();
-    /* The docked recap panel (desktop /cookies/ page) stays exactly as
-       it is — expanded or collapsed — after Accept All/Disable all or a
-       direct checkbox toggle; only the still-floating first-visit
-       prompt actually dismisses itself once a choice is made. */
-    if (!isDocked) banner.hidden = true;
-    syncDockPlacement();
-  }
-
-  const analyticsStatus = document.getElementById("cookieStatusAnalytics");
-  const advertisingStatus = document.getElementById("cookieStatusAdvertising");
-
-  function statusText(allowed){
-    return bcT(allowed ? "...enabled & tracking safely" : "...disabled & fully anonymous");
-  }
-
-  function renderActionButton(){
-    const allOn = analyticsToggle.checked && advertisingToggle.checked;
-    acceptAllBtn.textContent = bcT(allOn ? "Disable all" : "Accept All");
-    acceptAllBtn.classList.toggle("is-disable-all", allOn);
-  }
-
-  function renderStatuses(){
-    [[analyticsStatus, analyticsToggle], [advertisingStatus, advertisingToggle]].forEach(([out, input]) => {
-      if (!out) return;
-      out.textContent = statusText(input.checked);
-      out.classList.toggle("is-allowed", input.checked);
-    });
-    renderActionButton();
-  }
-
-  function syncTogglesFromSaved(){
-    const current = readSaved() || { analytics: false, advertising: false };
-    analyticsToggle.checked = !!current.analytics;
-    advertisingToggle.checked = !!current.advertising;
-    renderStatuses();
-  }
-
-  const saved = readSaved();
-  if (saved){
-    applyConsent(saved);
-    syncTogglesFromSaved();
-  } else {
-    banner.hidden = false;
-  }
-  renderStatuses();
-  refreshConsentState();
-  syncDockPlacement(true);
-
-  acceptAllBtn.addEventListener("click", () => {
-    const turnOn = !(analyticsToggle.checked && advertisingToggle.checked);
-    analyticsToggle.checked = turnOn;
-    advertisingToggle.checked = turnOn;
-    renderStatuses();
-    savePrefs({ analytics: turnOn, advertising: turnOn });
-  });
-
-  saveBtn.addEventListener("click", () => {
-    savePrefs({ analytics: analyticsToggle.checked, advertising: advertisingToggle.checked });
-  });
-
-  /* On the docked recap panel, a category checkbox auto-saves
-     immediately on click, same as Accept All/Confirm choices — no
-     separate confirm step needed for a single-category flip. The
-     floating first-visit prompt is excluded on purpose: docking only
-     ever happens once consent already exists (see syncDockPlacement
-     above), so gating on isDocked already means this never fires for
-     someone who hasn't made a real choice yet. */
-  [analyticsToggle, advertisingToggle].forEach(toggle => {
-    toggle.addEventListener("change", () => {
-      renderStatuses();
-      if (!isDocked) return;
-      savePrefs({ analytics: analyticsToggle.checked, advertising: advertisingToggle.checked });
-    });
-  });
-
-  const settingsBtn = document.getElementById("cookieMobileSettingsBtn");
-  if (settingsBtn){
-    settingsBtn.addEventListener("click", () => {
-      syncTogglesFromSaved();
-      banner.hidden = false;
-    });
-  }
-})();
-
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -1155,6 +974,12 @@ function bcFormatFileSize(bytes){
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-open-report]")) return;
+  const report = document.getElementById("navReportBtn");
+  if (report) report.click();
+});
 
 /* Failure messages go through here: the message plus "Help us improve by
    reporting it. Squash a Bug", the link opening the header report dialog. */
@@ -1592,6 +1417,7 @@ bcRegisterEscapable(
    own and just remembers the last choice. */
 (function(){
   const FLAGS = {
+      'en-us': '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect y="0.00" width="60" height="3.08" fill="#B22234"/><rect y="6.15" width="60" height="3.08" fill="#B22234"/><rect y="12.31" width="60" height="3.08" fill="#B22234"/><rect y="18.46" width="60" height="3.08" fill="#B22234"/><rect y="24.62" width="60" height="3.08" fill="#B22234"/><rect y="30.77" width="60" height="3.08" fill="#B22234"/><rect y="36.92" width="60" height="3.08" fill="#B22234"/><rect width="24" height="21.54" fill="#3C3B6E"/><circle cx="2.4" cy="2.2" r="1" fill="#fff"/><circle cx="7.2" cy="2.2" r="1" fill="#fff"/><circle cx="12.0" cy="2.2" r="1" fill="#fff"/><circle cx="16.8" cy="2.2" r="1" fill="#fff"/><circle cx="21.6" cy="2.2" r="1" fill="#fff"/><circle cx="2.4" cy="6.5" r="1" fill="#fff"/><circle cx="7.2" cy="6.5" r="1" fill="#fff"/><circle cx="12.0" cy="6.5" r="1" fill="#fff"/><circle cx="16.8" cy="6.5" r="1" fill="#fff"/><circle cx="21.6" cy="6.5" r="1" fill="#fff"/><circle cx="2.4" cy="10.8" r="1" fill="#fff"/><circle cx="7.2" cy="10.8" r="1" fill="#fff"/><circle cx="12.0" cy="10.8" r="1" fill="#fff"/><circle cx="16.8" cy="10.8" r="1" fill="#fff"/><circle cx="21.6" cy="10.8" r="1" fill="#fff"/><circle cx="2.4" cy="15.1" r="1" fill="#fff"/><circle cx="7.2" cy="15.1" r="1" fill="#fff"/><circle cx="12.0" cy="15.1" r="1" fill="#fff"/><circle cx="16.8" cy="15.1" r="1" fill="#fff"/><circle cx="21.6" cy="15.1" r="1" fill="#fff"/><circle cx="2.4" cy="19.4" r="1" fill="#fff"/><circle cx="7.2" cy="19.4" r="1" fill="#fff"/><circle cx="12.0" cy="19.4" r="1" fill="#fff"/><circle cx="16.8" cy="19.4" r="1" fill="#fff"/><circle cx="21.6" cy="19.4" r="1" fill="#fff"/></svg>',
       en: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8"/></svg>',
       de: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#FFCE00"/><rect width="60" height="26.7" fill="#DD0000"/><rect width="60" height="13.3" fill="#000"/></svg>',
       nl: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#21468B"/><rect width="60" height="26.7" fill="#fff"/><rect width="60" height="13.3" fill="#AE1C28"/></svg>',
@@ -1606,6 +1432,9 @@ bcRegisterEscapable(
       id: '<svg viewBox="0 0 60 40"><rect width="60" height="20" fill="#E70011"/><rect y="20" width="60" height="20" fill="#fff"/></svg>',
       pl: '<svg viewBox="0 0 60 40"><rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#DC143C"/></svg>'
     };
+  const NAMES = { en: "English (UK)", "en-us": "English (US)", cs: "Česky", pl: "Polski", id: "Indonesia", es: "Español", de: "Deutsch", nl: "Nederlands", fr: "Français", it: "Italiano", pt: "Português", ro: "Română", ja: "日本語", ko: "한국어" };
+  window.BC_FLAGS = FLAGS;
+  window.BC_LANG_NAMES = NAMES;
   function applySavedLang(){
     let saved = null;
     try { saved = localStorage.getItem("bc-lang"); } catch (e) { /* storage unavailable */ }
@@ -1622,10 +1451,9 @@ bcRegisterEscapable(
     const nav = document.querySelector(".nav-right");
     if (!nav || nav.querySelector(".nav-lang-wrap")) return;
     const current = document.documentElement.lang || "en";
-    const ORDER = ["en", "nl", "de", "es", "fr", "it", "pl", "pt", "ro", "cs", "id", "ja", "ko"];
+    const ORDER = ["en", "en-us", "nl", "de", "es", "fr", "it", "pl", "pt", "ro", "cs", "id", "ja", "ko"];
     const alts = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].filter(l => l.hreflang !== "x-default").sort((a, b) => ORDER.indexOf(a.hreflang) - ORDER.indexOf(b.hreflang));
     if (alts.length < 2) return;
-    const NAMES = { en: "English", cs: "Česky", pl: "Polski", id: "Indonesia", es: "Español", de: "Deutsch", nl: "Nederlands", fr: "Français", it: "Italiano", pt: "Português", ro: "Română", ja: "日本語", ko: "한국어" };
     const wrap = document.createElement("div");
     wrap.className = "nav-lang-wrap";
     const btn = document.createElement("button");

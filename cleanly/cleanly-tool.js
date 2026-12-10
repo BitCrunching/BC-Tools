@@ -326,17 +326,13 @@
            so there's nothing for the label to be short for once cleaned;
            its click handler switches to a plain downloadEntry() once
            item.stripped is already true, same as the real Download
-           button, rather than re-running the clean every time.
-         Each enabled button carries its own data-ga-action (on top of
-         the shared data-ga-event/data-ga-tool pair every .tool-primary-
-         btn already uses) so GA can tell which of the two a click was,
-         not just that "the cleanly primary action" fired. */
+           button, rather than re-running the clean every time.*/
       const actionButtonsHtml = heicFormatToggle("desktop") + (item.wasAlreadyClean
-        ? `<button type="button" class="tool-primary-btn ex-row-clean-anyways-btn" data-ga-event="tool_primary_action" data-ga-tool="cleanly" data-ga-action="clean_anyways">${bcT("Clean anyways")}</button>`
+        ? `<button type="button" class="tool-primary-btn ex-row-clean-anyways-btn">${bcT("Clean anyways")}</button>`
         : item.stripped
-        ? `<button type="button" class="tool-primary-btn ex-row-download-btn" data-ga-event="tool_primary_action" data-ga-tool="cleanly" data-ga-action="download">${bcT("Download")}</button>`
-        : `<button type="button" class="tool-primary-btn ex-row-strip-btn" data-ga-event="tool_primary_action" data-ga-tool="cleanly" data-ga-action="clean_first">${bcT("Clean first")}</button>
-           <button type="button" class="tool-primary-btn ex-row-clean-download-btn" data-ga-event="tool_primary_action" data-ga-tool="cleanly" data-ga-action="clean_and_download">${bcT("Clean and download")}</button>`);
+        ? `<button type="button" class="tool-primary-btn ex-row-download-btn">${bcT("Download")}</button>`
+        : `<button type="button" class="tool-primary-btn ex-row-strip-btn">${bcT("Clean first")}</button>
+           <button type="button" class="tool-primary-btn ex-row-clean-download-btn">${bcT("Clean and download")}</button>`);
 
       el.innerHTML = `
         <div class="exif-file-thumb">${thumbHtml}</div>
