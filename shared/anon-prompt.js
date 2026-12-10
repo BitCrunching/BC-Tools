@@ -1,5 +1,5 @@
 const BC_HOME = /^\/(?:(?:cs|de|en-us|es|fr|id|it|ja|ko|nl|pl|pt|ro)\/)?(?:index\.html)?$/;
-const BC_SPLASH_CSS = "/shared/anon-prompt.css?v=218";
+const BC_SPLASH_CSS = "/shared/anon-prompt.css?v=219";
 
 const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JPG, PNG, WEBP, HEIC/HEIF and PDF"], ["Compress", "#3FBFE8", "compress", "Reduce image size while keeping quality"], ["Combine", "#FF6961", "combine", "Merge PDF files into a single document in any order you like"], ["Cleanly", "#7ED321", "cleanly", "Remove GPS location, camera model, editor data in SVGs or any other hidden metadata"], ["Context", "#F6D44A", "context", "Add signatures, shapes and text to your PDF"], ["Congify", "#22D3D0", "gif", "Create your own GIF"], ["Coudio", "#18C98A", "coudio", "Transform video into audio formats (MP3, WAV, OGG, AIFF, AU, CAF, VOC)"], ["Cqualy", "#3FBFE8", "cqualy", "Shape your sound with an equalizer"], ["Codify", "#C81C86", "codify", "Turn a code snippet into a beautiful, styled screenshot"], ["Colorfy", "#FF8A4C", "colorfy", "Find any color's code (HEX, RGB, HSB, and HSL)"], ["Comprio", "#3B6CF6", "comprio", "Shrink a video's file size (MP4, MOV, WebM and more)"], ["Convido", "#B84CFF", "convido", "Convert a video to MP4, WebM, MOV or MKV"]];
 
@@ -275,14 +275,51 @@ function bcScenes(t){
     heading.before(root);
     show(0);
     setMinimized(false);
+    document.addEventListener("bc:intro-open", () => show(0));
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
 })();
 
-/* First visit to a homepage: a 0-100% loading screen that brings in the
-   header, then its buttons, then the page. Stored as "bc-anon-closed" so
+/* Arriving from a tool page by browser Back or the logo link: slide the
+   "?" and Back buttons out of the header, as the Back button does. */
+(function(){
+  if (!BC_HOME.test(location.pathname)) return;
+  function play(){
+    try {
+      if (!sessionStorage.getItem("bc-nav-exit")) return;
+      sessionStorage.removeItem("bc-nav-exit");
+    } catch (e) { return; }
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px)").matches) return;
+    const navRight = document.querySelector(".site-nav .nav-right");
+    if (!navRight || !navRight.animate) return;
+    const ghost = document.createElement("div");
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.style.cssText = "display:flex;align-items:center;gap:16px;margin-left:24px;pointer-events:none";
+    ghost.innerHTML = '<span class="nav-theme-btn" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:16px;font-weight:800">?</span>' +
+      '<span class="nav-theme-btn" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg></span>';
+    navRight.appendChild(ghost);
+    const nav = navRight.closest(".site-nav");
+    const shift = ghost.getBoundingClientRect().width + 24 + parseFloat(getComputedStyle(navRight).columnGap || 0);
+    nav.style.overflowX = "clip";
+    const animations = [...navRight.children].map(el => el.animate(
+      [{ transform: "none", opacity: 1 }, { transform: "translateX(" + shift + "px)", opacity: el === ghost ? 0 : 1 }],
+      { duration: 420, delay: 120, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }
+    ));
+    setTimeout(() => {
+      ghost.remove();
+      animations.forEach(a => a.cancel());
+      nav.style.overflowX = "";
+    }, 560);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", play);
+  else play();
+  window.addEventListener("pageshow", e => { if (e.persisted) play(); });
+})();
+
+/* First visit to a homepage: a spinning logo while the page builds
+   up piece by piece. Stored as "bc-anon-closed" so
    it plays once. */
 (function(){
   if (!BC_HOME.test(location.pathname)) return;
@@ -303,35 +340,78 @@ function bcScenes(t){
     "html.bc-load .nav-right>*{opacity:0;translate:48px 0;transition:opacity .35s ease,translate .4s cubic-bezier(.22,1,.36,1)}" +
     "html.bc-load.bc-load-2 .nav-right>*{opacity:1;translate:0 0}" +
     "html.bc-load .nav-right>:nth-child(2){transition-delay:.07s}html.bc-load .nav-right>:nth-child(3){transition-delay:.14s}html.bc-load .nav-right>:nth-child(4){transition-delay:.21s}html.bc-load .nav-right>:nth-child(n+5){transition-delay:.28s}" +
-    "html.bc-load #app-shell>section,html.bc-load #app-shell>footer,html.bc-load #app-shell>.footer-dashboard{opacity:0;transition:opacity .5s ease}" +
-    "html.bc-load.bc-load-3 #app-shell>section,html.bc-load.bc-load-3 #app-shell>footer,html.bc-load.bc-load-3 #app-shell>.footer-dashboard{opacity:1}" +
-    ".bc-loader{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:999;display:flex;flex-direction:column;align-items:center;gap:14px;font:700 20px var(--bc-mono,'Courier New',Courier,monospace);color:var(--text,#1d2436);white-space:nowrap}" +
-    ".bc-loader i{display:block;width:220px;height:8px;border:1px solid currentColor}.bc-loader b{display:block;height:100%;width:0;background:currentColor}";
+    "html.bc-load #app-shell>footer,html.bc-load #app-shell>.footer-dashboard,html.bc-load #page-mainpage main>*:not(.cards){opacity:0;transition:opacity .45s ease,translate .45s cubic-bezier(.22,1,.36,1)}" +
+    "html.bc-load #page-mainpage main>:is(.cards-heading,.category-filter){translate:0 20px}" +
+    "html.bc-load #page-mainpage .cards>.card{opacity:0;translate:0 28px;transition:opacity .4s ease,translate .45s cubic-bezier(.22,1,.36,1)}" +
+    "html.bc-load #page-mainpage main>.bc-slides{max-height:45px;transition:opacity .3s ease,max-height .7s ease}" +
+    "html.bc-load #page-mainpage main>.bc-slides.bc-open{max-height:600px}" +
+    "html.bc-load #page-mainpage main>.bc-in,html.bc-load #page-mainpage .cards>.card.bc-in{opacity:1;translate:0 0}" +
+    "html.bc-load.bc-load-3 #app-shell>footer,html.bc-load.bc-load-3 #app-shell>.footer-dashboard,html.bc-load.bc-load-3 #page-mainpage main>*:not(.cards){opacity:1;translate:0 0}" +
+    "html.bc-load.bc-load-3 #page-mainpage main>.bc-slides{max-height:600px}" +
+    ".bc-loader{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:999;display:flex;align-items:center;justify-content:center;width:64px;height:64px}" +
+    ".bc-loader img{width:40px;height:40px;object-fit:contain;animation:bc-loader-spin 1s linear infinite}" +
+    ".bc-loader img:not([src]){visibility:hidden}" +
+    "@keyframes bc-loader-spin{to{transform:rotate(360deg)}}";
   document.head.appendChild(early);
 
   root.classList.add("bc-load");
   const loader = document.createElement("div");
   loader.className = "bc-loader";
   loader.setAttribute("role", "status");
-  loader.innerHTML = "<span></span><i><b></b></i>";
+  loader.setAttribute("aria-label", t("Loading"));
+  const spinner = document.createElement("img");
+  spinner.alt = "";
+  loader.appendChild(spinner);
   root.appendChild(loader);
+  const reveal = selector => {
+    const el = document.querySelector("#page-mainpage " + selector);
+    if (el) el.classList.add("bc-in");
+    return el;
+  };
+  let rowsDone = 0;
+  const revealRows = () => {
+    const rows = new Map();
+    document.querySelectorAll("#page-mainpage .cards > .card").forEach(card => {
+      if (!rows.has(card.offsetTop)) rows.set(card.offsetTop, []);
+      rows.get(card.offsetTop).push(card);
+    });
+    [...rows.values()].forEach((row, i) => setTimeout(() => row.forEach(card => card.classList.add("bc-in")), i * 220));
+    rowsDone = rows.size * 220;
+  };
+  /* [percent, what appears] in order: header, its buttons, the closed
+     slideshow, it opens, heading, filter, then the cards row by row. */
+  const steps = [
+    [8, () => root.classList.add("bc-load-1")],
+    [18, () => root.classList.add("bc-load-2")],
+    [30, () => reveal(".bc-slides")],
+    [42, () => {
+      const slides = reveal(".bc-slides");
+      if (slides) slides.classList.add("bc-open");
+      document.dispatchEvent(new Event("bc:intro-open"));
+    }],
+    [64, () => reveal(".cards-heading")],
+    [74, () => reveal(".category-filter")],
+    [84, revealRows]
+  ];
   const start = performance.now();
   const tick = () => {
     const elapsed = performance.now() - start;
     const ready = document.readyState !== "loading" || elapsed > 5000;
-    const pct = Math.min(ready ? 100 : 99, Math.round(elapsed / 18));
-    loader.firstChild.textContent = t("Loading") + " " + pct + "%";
-    loader.querySelector("b").style.width = pct + "%";
-    if (pct >= 25) root.classList.add("bc-load-1");
-    if (pct >= 60) root.classList.add("bc-load-2");
+    const pct = Math.min(ready ? 100 : 25, Math.round(elapsed / 28));
+    const logo = !spinner.src && document.querySelector(".site-nav-brand img");
+    if (logo) spinner.src = logo.src;
+    while (steps.length && pct >= steps[0][0]) steps.shift()[1]();
     if (pct < 100) return;
     clearInterval(timer);
     loader.remove();
-    root.classList.add("bc-load-3");
     setTimeout(() => {
-      root.classList.remove("bc-load", "bc-load-1", "bc-load-2", "bc-load-3");
-      early.remove();
-    }, 800);
+      root.classList.add("bc-load-3");
+      setTimeout(() => {
+        root.classList.remove("bc-load", "bc-load-1", "bc-load-2", "bc-load-3");
+        document.querySelectorAll(".bc-in, .bc-open").forEach(el => el.classList.remove("bc-in", "bc-open"));
+        early.remove();
+      }, 600);
+    }, Math.max(0, rowsDone - 300));
   };
   const timer = setInterval(tick, 30);
   tick();

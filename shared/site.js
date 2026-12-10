@@ -147,12 +147,36 @@ function bcNavSiblingSlide(leaving){
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(() => bcNavSiblingSlide(false), 0));
 else setTimeout(() => bcNavSiblingSlide(false), 0);
 
+/* Leaving by browser Back or a link can't be delayed, so the homepage plays
+   the slide-out on arrival (shared/anon-prompt.js reads this flag). */
+const BC_NAV_EXIT = "bc-nav-exit";
+function bcVisibleExitGroup(){
+  const group = document.querySelector(".nav-right > .nav-exit-group");
+  return group && group.getBoundingClientRect().width ? group : null;
+}
+try { sessionStorage.removeItem(BC_NAV_EXIT); } catch(e){ /* unavailable */ }
+window.addEventListener("pagehide", () => {
+  const group = bcVisibleExitGroup();
+  if (!group || group.classList.contains("bc-leaving")) return;
+  try { sessionStorage.setItem(BC_NAV_EXIT, "1"); } catch(e){ /* unavailable */ }
+});
+/* A page restored by Back/Forward still holds its slid-out buttons. */
+window.addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  try { sessionStorage.removeItem(BC_NAV_EXIT); } catch(err){ /* unavailable */ }
+  const group = document.querySelector(".nav-right > .nav-exit-group");
+  if (!group) return;
+  group.classList.remove("bc-leaving");
+  [...group.parentElement.children].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  bcNavSiblingSlide(false);
+});
+
 document.addEventListener("click", (e) => {
   const gotoEl = e.target.closest("[data-goto]");
   if (gotoEl){
     e.preventDefault();
     const target = bcLangPath(SITE_PATH_MAP[gotoEl.dataset.goto] || "/");
-    const exitGroup = gotoEl.closest(".nav-exit-group");
+    const exitGroup = gotoEl.closest(".nav-exit-group") || (gotoEl.classList.contains("site-nav-brand") ? bcVisibleExitGroup() : null);
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (exitGroup && !reduce && !exitGroup.classList.contains("bc-leaving")){
       exitGroup.classList.add("bc-leaving");
