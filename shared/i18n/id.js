@@ -1983,7 +1983,7 @@ window.BC_I18N = {
  "You may not copy, scrape, mirror, reverse-engineer, or redistribute our underlying source code or core assets without explicit written permission.": "Anda tidak boleh menyalin, melakukan scraping, membuat cermin, merekayasa balik, atau mendistribusikan ulang kode sumber maupun aset inti kami tanpa izin tertulis yang jelas.",
  "You may use our tools for personal or commercial creative projects.": "Anda boleh menggunakan alat kami untuk proyek kreatif pribadi maupun komersial.",
  "Your feedback": "Masukan Anda",
- "Your feedback is crucial.": "Masukan Anda sangat penting.",
+ "Your feedback is crucial to us.": "Masukan Anda sangat penting bagi kami.",
  "Your files are never uploaded to our servers. We do not collect, view, store, or possess any content or files you process through our tools.": "File Anda tidak pernah diunggah ke server kami. Kami tidak mengumpulkan, melihat, menyimpan, atau memiliki konten atau file apa pun yang Anda proses melalui alat kami.",
  "Your files are never uploaded to our servers. We do not collect, view, store, sell or possess any content or files you process through our tools.": "File Anda tidak pernah diunggah ke server kami. Kami tidak mengumpulkan, melihat, menyimpan, menjual, atau memiliki konten atau file apa pun yang Anda proses melalui alat kami.",
  "Your files show up below once picked — check them before compressing, and remove any you don't need.": "File Anda muncul di bawah setelah dipilih — periksa sebelum mengompres, dan hapus yang tidak Anda perlukan.",

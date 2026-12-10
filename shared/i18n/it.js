@@ -1983,7 +1983,7 @@ window.BC_I18N = {
  "You may not copy, scrape, mirror, reverse-engineer, or redistribute our underlying source code or core assets without explicit written permission.": "Non puoi copiare, estrarre, replicare, decompilare né ridistribuire il nostro codice sorgente sottostante o le risorse principali senza esplicita autorizzazione scritta.",
  "You may use our tools for personal or commercial creative projects.": "Puoi usare i nostri strumenti per progetti creativi personali o commerciali.",
  "Your feedback": "Il tuo feedback",
- "Your feedback is crucial.": "Il tuo parere è fondamentale.",
+ "Your feedback is crucial to us.": "Il tuo parere è fondamentale per noi.",
  "Your files are never uploaded to our servers. We do not collect, view, store, or possess any content or files you process through our tools.": "I tuoi file non vengono mai caricati sui nostri server. Non raccogliamo, visualizziamo, conserviamo né possiamo accedere ad alcun contenuto o file che elabori con i nostri strumenti.",
  "Your files are never uploaded to our servers. We do not collect, view, store, sell or possess any content or files you process through our tools.": "I tuoi file non vengono mai caricati sui nostri server. Non raccogliamo, visualizziamo, conserviamo, vendiamo né possiamo accedere ad alcun contenuto o file che elabori con i nostri strumenti.",
  "Your files show up below once picked — check them before compressing, and remove any you don't need.": "I tuoi file compaiono qui sotto una volta scelti: controllali prima di comprimere e rimuovi quelli che non ti servono.",

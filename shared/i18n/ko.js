@@ -1983,7 +1983,7 @@ window.BC_I18N = {
  "You may not copy, scrape, mirror, reverse-engineer, or redistribute our underlying source code or core assets without explicit written permission.": "명시적인 서면 허가 없이 당사의 기반 소스 코드나 핵심 자산을 복사, 스크래핑, 미러링, 리버스 엔지니어링 또는 재배포할 수 없습니다.",
  "You may use our tools for personal or commercial creative projects.": "당사의 도구를 개인 또는 상업적 창작 프로젝트에 사용할 수 있습니다.",
  "Your feedback": "의견",
- "Your feedback is crucial.": "여러분의 의견이 중요합니다.",
+ "Your feedback is crucial to us.": "여러분의 의견은 저희에게 중요합니다.",
  "Your files are never uploaded to our servers. We do not collect, view, store, or possess any content or files you process through our tools.": "파일은 당사의 서버에 업로드되지 않습니다. 당사는 도구로 처리하는 어떤 콘텐츠나 파일도 수집, 열람, 저장 또는 소유하지 않습니다.",
  "Your files are never uploaded to our servers. We do not collect, view, store, sell or possess any content or files you process through our tools.": "파일은 당사의 서버에 업로드되지 않습니다. 당사는 도구로 처리하는 어떤 콘텐츠나 파일도 수집, 열람, 저장, 판매 또는 소유하지 않습니다.",
  "Your files show up below once picked — check them before compressing, and remove any you don't need.": "선택한 파일은 아래에 표시됩니다. 압축하기 전에 확인하고 필요 없는 것은 제거하세요.",

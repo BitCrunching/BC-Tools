@@ -1963,7 +1963,7 @@ window.BC_I18N = {
  "You may not copy, scrape, mirror, reverse-engineer, or redistribute our underlying source code or core assets without explicit written permission.": "Nu ai voie să copiezi, să extragi, să oglindești, să dezasamblezi (reverse-engineering) sau să redistribui codul sursă sau resursele noastre de bază fără permisiune scrisă explicită.",
  "You may use our tools for personal or commercial creative projects.": "Poți folosi instrumentele noastre pentru proiecte creative personale sau comerciale.",
  "Your feedback": "Feedbackul tău",
- "Your feedback is crucial.": "Părerea ta este esențială.",
+ "Your feedback is crucial to us.": "Părerea ta este esențială pentru noi.",
  "Your files are never uploaded to our servers. We do not collect, view, store, or possess any content or files you process through our tools.": "Fișierele tale nu sunt niciodată încărcate pe serverele noastre. Nu colectăm, nu vedem, nu stocăm și nu deținem niciun conținut sau fișier pe care îl procesezi prin instrumentele noastre.",
  "Your files are never uploaded to our servers. We do not collect, view, store, sell or possess any content or files you process through our tools.": "Fișierele tale nu sunt niciodată încărcate pe serverele noastre. Nu colectăm, nu vedem, nu stocăm, nu vindem și nu deținem niciun conținut sau fișier pe care îl procesezi prin instrumentele noastre.",
  "Your files show up below once picked — check them before compressing, and remove any you don't need.": "Fișierele tale apar mai jos odată alese — verifică-le înainte de comprimare și elimină-le pe cele de care nu ai nevoie.",

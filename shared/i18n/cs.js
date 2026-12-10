@@ -1983,7 +1983,7 @@ window.BC_I18N = {
  "You may not copy, scrape, mirror, reverse-engineer, or redistribute our underlying source code or core assets without explicit written permission.": "Bez výslovného písemného souhlasu nesmíte kopírovat, scrapovat, zrcadlit, zpětně analyzovat ani dále šířit náš zdrojový kód či základní prvky.",
  "You may use our tools for personal or commercial creative projects.": "Naše nástroje můžete používat pro osobní i komerční kreativní projekty.",
  "Your feedback": "Vaše zpětná vazba",
- "Your feedback is crucial.": "Vaše zpětná vazba je zásadní.",
+ "Your feedback is crucial to us.": "Vaše zpětná vazba je pro nás zásadní.",
  "Your files are never uploaded to our servers. We do not collect, view, store, or possess any content or files you process through our tools.": "Vaše soubory se nikdy nenahrávají na naše servery. Neshromažďujeme, neprohlížíme, neukládáme ani nemáme k dispozici žádný obsah ani soubory, které prostřednictvím našich nástrojů zpracováváte.",
  "Your files are never uploaded to our servers. We do not collect, view, store, sell or possess any content or files you process through our tools.": "Vaše soubory se nikdy nenahrávají na naše servery. Neshromažďujeme, neprohlížíme, neukládáme, neprodáváme ani nemáme k dispozici žádný obsah ani soubory, které prostřednictvím našich nástrojů zpracováváte.",
  "Your files show up below once picked — check them before compressing, and remove any you don't need.": "Vybrané soubory se zobrazí níže — před zmenšením je zkontrolujte a nepotřebné odeberte.",
