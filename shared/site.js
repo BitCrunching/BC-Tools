@@ -352,21 +352,38 @@ function bcSetupHelpBanner(toolName, idPrefix, steps){
     render();
   }
 
+  const body = banner.querySelector(".engine-status-body");
+  const fold = (el, open, set) => (window.bcFold ? window.bcFold(el, open, set) : set());
+  let collapsed = false;
+
+  /* New step glides in and the card eases to its new height. */
+  function go(step){
+    const before = body.offsetHeight;
+    index += step;
+    render();
+    if (!body.animate || collapsed || window.matchMedia("(max-width:768px), (prefers-reduced-motion:reduce)").matches) return;
+    const timing = { duration: 350, easing: "cubic-bezier(.22,1,.36,1)" };
+    body.animate([{ height: before + "px", boxSizing: "border-box", overflow: "hidden" },
+                  { height: body.offsetHeight + "px", boxSizing: "border-box", overflow: "hidden" }], timing);
+    textEl.parentElement.animate([{ opacity: 0, translate: (step * 14) + "px 0" }, { opacity: 1, translate: "0 0" }], timing);
+  }
+
   back.addEventListener("click", () => {
-    if (index > 0){ index--; render(); }
+    if (index > 0) go(-1);
   });
   next.addEventListener("click", () => {
-    if (index < steps.length - 1){ index++; render(); }
+    if (index < steps.length - 1) go(1);
   });
   function dismiss(){
-    banner.hidden = true;
+    fold(banner, false, () => { banner.hidden = true; });
     try { localStorage.setItem(storageKey, "1"); } catch (e) { /* storage unavailable */ }
   }
   close.addEventListener("click", dismiss);
   if (closeMobile) closeMobile.addEventListener("click", dismiss);
   toggle.addEventListener("click", () => {
-    const collapsed = banner.classList.toggle("collapsed");
+    collapsed = !collapsed;
     toggle.setAttribute("aria-expanded", String(!collapsed));
+    fold(body, !collapsed, () => banner.classList.toggle("collapsed", collapsed));
   });
 
   /* "?" nav button (.nav-help-btn, #navHelpBtn — same id on every tool
@@ -380,10 +397,13 @@ function bcSetupHelpBanner(toolName, idPrefix, steps){
     reopenBtn.addEventListener("click", () => {
       index = 0;
       try { localStorage.removeItem(storageKey); } catch (e) { /* storage unavailable */ }
+      if (body.bcAnim){ body.bcAnim.cancel(); body.bcAnim = null; }
+      const wasClosed = banner.hidden || !!banner.bcAnim;
+      collapsed = false;
       banner.classList.remove("collapsed");
       toggle.setAttribute("aria-expanded", "true");
-      banner.hidden = false;
       render();
+      if (wasClosed) fold(banner, true, () => { banner.hidden = false; });
       /* Same central nav confirmation the theme/share buttons already
          use (#navTerminal) — a plain literal, same as every other
          nav-terminal string since the i18n system was removed. */
@@ -800,6 +820,7 @@ function showNavTerminal(text){
   const textEl = document.getElementById("navTerminalText");
   if (!el || !textEl) return;
   textEl.textContent = bcT(text);
+  if (window.bcPlaceNavTerminal) window.bcPlaceNavTerminal(el);
   el.classList.add("show");
   clearTimeout(el._hideTimer);
   el._hideTimer = setTimeout(() => el.classList.remove("show"), 2200);

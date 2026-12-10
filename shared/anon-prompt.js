@@ -1,5 +1,5 @@
 const BC_HOME = /^\/(?:(?:cs|de|en-us|es|fr|id|it|ja|ko|nl|pl|pt|ro)\/)?(?:index\.html)?$/;
-const BC_SPLASH_CSS = "/shared/anon-prompt.css?v=221";
+const BC_SPLASH_CSS = "/shared/anon-prompt.css?v=223";
 
 const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JPG, PNG, WEBP, HEIC/HEIF and PDF"], ["Compress", "#3FBFE8", "compress", "Reduce image size while keeping quality"], ["Combine", "#FF6961", "combine", "Merge PDF files into a single document in any order you like"], ["Cleanly", "#7ED321", "cleanly", "Remove GPS location, camera model, editor data in SVGs or any other hidden metadata"], ["Context", "#F6D44A", "context", "Add signatures, shapes and text to your PDF"], ["Congify", "#22D3D0", "gif", "Create your own GIF"], ["Coudio", "#18C98A", "coudio", "Transform video into audio formats (MP3, WAV, OGG, AIFF, AU, CAF, VOC)"], ["Cqualy", "#3FBFE8", "cqualy", "Shape your sound with an equalizer"], ["Codify", "#C81C86", "codify", "Turn a code snippet into a beautiful, styled screenshot"], ["Colorfy", "#FF8A4C", "colorfy", "Find any color's code (HEX, RGB, HSB, and HSL)"], ["Comprio", "#3B6CF6", "comprio", "Shrink a video's file size (MP4, MOV, WebM and more)"], ["Convido", "#B84CFF", "convido", "Convert a video to MP4, WebM, MOV or MKV"]];
 
@@ -92,10 +92,12 @@ function bcScenes(t){
 /* Homepage slideshow above the tool cards. */
 (function(){
   if (!BC_HOME.test(location.pathname)) return;
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = BC_SPLASH_CSS;
-  document.head.appendChild(css);
+  if (!document.querySelector('link[href^="/shared/anon-prompt.css"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = BC_SPLASH_CSS;
+    document.head.appendChild(css);
+  }
 
   function build(){
     const heading = document.querySelector("#page-mainpage .cards-heading");
@@ -209,6 +211,7 @@ function bcScenes(t){
     };
     const MINIMIZED_KEY = "bc-slides-minimized";
     toggle.addEventListener("click", () => {
+      root.classList.add("bc-slides-animate");
       setMinimized(!minimized);
       try { localStorage.setItem(MINIMIZED_KEY, minimized ? "1" : "0"); } catch (e) { /* storage unavailable */ }
     });
@@ -235,7 +238,11 @@ function bcScenes(t){
     const controls = el("div", "bc-slides-controls");
     controls.append(arrow(t("Previous slide"), "< " + t("prev"), -1), arrow(t("Next slide"), t("next") + " >", 1));
     controls.firstChild.after(join);
-    root.append(bar, stage, controls);
+    const body = el("div", "bc-slides-body");
+    const inner = el("div", "bc-slides-inner");
+    inner.append(stage, controls);
+    body.appendChild(inner);
+    root.append(bar, body);
 
     let typing = 0;
     function type(i){
@@ -294,9 +301,65 @@ function bcScenes(t){
     document.addEventListener("bc:intro-open", () => show(0));
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  const ready = () => document.querySelector("#page-mainpage .cards-heading");
+  if (ready() || document.readyState !== "loading") build();
+  else {
+    const watch = new MutationObserver(() => {
+      if (!ready()) return;
+      watch.disconnect();
+      build();
+    });
+    watch.observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", () => watch.disconnect());
+  }
 })();
+
+/* Smooth open/close for the terminal banners. `set` applies the final state;
+   it runs first when opening and last when closing. Instant on phones. */
+window.bcFold = function (el, open, set) {
+  const still = !el.animate || window.matchMedia("(max-width:768px), (prefers-reduced-motion:reduce)").matches;
+  const props = ["height", "minHeight", "paddingTop", "paddingBottom", "marginTop", "borderTopWidth", "borderBottomWidth", "opacity"];
+  const snapshot = () => {
+    const css = getComputedStyle(el), frame = {};
+    props.forEach((p) => { frame[p] = css[p]; });
+    frame.height = el.getBoundingClientRect().height + "px";
+    frame.boxSizing = "border-box";
+    frame.overflow = "hidden";
+    return frame;
+  };
+  const midway = el.bcAnim ? snapshot() : null;
+  if (el.bcAnim) { el.bcAnim.cancel(); el.bcAnim = null; }
+  if (still) return set();
+  const shut = { boxSizing: "border-box", overflow: "hidden" };
+  props.forEach((p) => { shut[p] = p === "opacity" ? 0 : "0px"; });
+  if (open) set();
+  const frames = open ? [midway || shut, snapshot()] : [midway || snapshot(), shut];
+  const anim = el.animate(frames, { duration: 400, easing: "cubic-bezier(.45,0,.2,1)", fill: open ? "none" : "forwards" });
+  el.bcAnim = anim;
+  const done = () => {
+    if (el.bcAnim !== anim) return;
+    el.bcAnim = null;
+    if (!open) { set(); anim.cancel(); }
+  };
+  anim.onfinish = done;
+  setTimeout(done, 1200); // background tabs can delay the finish event
+};
+
+/* The header message sits in the middle; when the logo or buttons are in the
+   way, it drops just below the header instead. */
+window.bcPlaceNavTerminal = function (el) {
+  const nav = el.closest(".site-nav") || el.parentElement;
+  const brand = nav.querySelector(".site-nav-brand");
+  const buttons = nav.querySelector(".nav-right");
+  if (!brand || !buttons) return;
+  Object.assign(el.style, { top: "", padding: "", background: "", border: "", borderRadius: "" });
+  const box = el.getBoundingClientRect();
+  if (box.left >= brand.getBoundingClientRect().right + 16 && box.right <= buttons.getBoundingClientRect().left - 16) return;
+  Object.assign(el.style, {
+    top: "calc(100% + 20px)", padding: "5px 12px", borderRadius: "8px",
+    border: "1px solid var(--border-panel, #636363)", background: getComputedStyle(nav).backgroundColor
+  });
+};
 
 /* Arriving from a tool page by browser Back or the logo link: slide the
    "?" and Back buttons out of the header, as the Back button does. */
@@ -359,11 +422,11 @@ function bcScenes(t){
     "html.bc-load #app-shell>footer,html.bc-load #app-shell>.footer-dashboard,html.bc-load #page-mainpage main>*:not(.cards){opacity:0;transition:opacity .45s ease,translate .45s cubic-bezier(.22,1,.36,1)}" +
     "html.bc-load #page-mainpage main>:is(.cards-heading,.category-filter){translate:0 20px}" +
     "html.bc-load #page-mainpage .cards>.card{opacity:0;translate:0 28px;transition:opacity .4s ease,translate .45s cubic-bezier(.22,1,.36,1)}" +
-    "html.bc-load #page-mainpage main>.bc-slides{max-height:45px;transition:opacity .3s ease,max-height .7s ease}" +
-    "html.bc-load #page-mainpage main>.bc-slides.bc-open{max-height:600px}" +
+    "html.bc-load #page-mainpage main>.bc-slides .bc-slides-body{grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.45,0,.2,1)}" +
+    "html.bc-load #page-mainpage main>.bc-slides.bc-open .bc-slides-body{grid-template-rows:1fr}" +
     "html.bc-load #page-mainpage main>.bc-in,html.bc-load #page-mainpage .cards>.card.bc-in{opacity:1;translate:0 0}" +
     "html.bc-load.bc-load-3 #app-shell>footer,html.bc-load.bc-load-3 #app-shell>.footer-dashboard,html.bc-load.bc-load-3 #page-mainpage main>*:not(.cards){opacity:1;translate:0 0}" +
-    "html.bc-load.bc-load-3 #page-mainpage main>.bc-slides{max-height:600px}" +
+    "html.bc-load.bc-load-3 #page-mainpage main>.bc-slides .bc-slides-body{grid-template-rows:1fr}" +
     ".bc-loader{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:999;display:flex;align-items:center;justify-content:center;width:64px;height:64px}" +
     ".bc-loader img{width:40px;height:40px;object-fit:contain;animation:bc-loader-spin 1s linear infinite}" +
     ".bc-loader img:not([src]){visibility:hidden}" +
