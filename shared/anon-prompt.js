@@ -314,6 +314,53 @@ function bcScenes(t){
   }
 })();
 
+/* Smooth open/close for the terminal banners. `set` applies the final state;
+   it runs first when opening and last when closing. Instant on phones. */
+window.bcFold = function (el, open, set) {
+  const still = !el.animate || window.matchMedia("(max-width:768px), (prefers-reduced-motion:reduce)").matches;
+  const props = ["height", "minHeight", "paddingTop", "paddingBottom", "marginTop", "borderTopWidth", "borderBottomWidth", "opacity"];
+  const snapshot = () => {
+    const css = getComputedStyle(el), frame = {};
+    props.forEach((p) => { frame[p] = css[p]; });
+    frame.height = el.getBoundingClientRect().height + "px";
+    frame.boxSizing = "border-box";
+    frame.overflow = "hidden";
+    return frame;
+  };
+  const midway = el.bcAnim ? snapshot() : null;
+  if (el.bcAnim) { el.bcAnim.cancel(); el.bcAnim = null; }
+  if (still) return set();
+  const shut = { boxSizing: "border-box", overflow: "hidden" };
+  props.forEach((p) => { shut[p] = p === "opacity" ? 0 : "0px"; });
+  if (open) set();
+  const frames = open ? [midway || shut, snapshot()] : [midway || snapshot(), shut];
+  const anim = el.animate(frames, { duration: 400, easing: "cubic-bezier(.45,0,.2,1)", fill: open ? "none" : "forwards" });
+  el.bcAnim = anim;
+  const done = () => {
+    if (el.bcAnim !== anim) return;
+    el.bcAnim = null;
+    if (!open) { set(); anim.cancel(); }
+  };
+  anim.onfinish = done;
+  setTimeout(done, 1200); // background tabs can delay the finish event
+};
+
+/* The header message sits in the middle; when the logo or buttons are in the
+   way, it drops just below the header instead. */
+window.bcPlaceNavTerminal = function (el) {
+  const nav = el.closest(".site-nav") || el.parentElement;
+  const brand = nav.querySelector(".site-nav-brand");
+  const buttons = nav.querySelector(".nav-right");
+  if (!brand || !buttons) return;
+  Object.assign(el.style, { top: "", padding: "", background: "", border: "", borderRadius: "" });
+  const box = el.getBoundingClientRect();
+  if (box.left >= brand.getBoundingClientRect().right + 16 && box.right <= buttons.getBoundingClientRect().left - 16) return;
+  Object.assign(el.style, {
+    top: "calc(100% + 20px)", padding: "5px 12px", borderRadius: "8px",
+    border: "1px solid var(--border-panel, #636363)", background: getComputedStyle(nav).backgroundColor
+  });
+};
+
 /* Arriving from a tool page by browser Back or the logo link: slide the
    "?" and Back buttons out of the header, as the Back button does. */
 (function(){
