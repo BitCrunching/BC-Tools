@@ -2,6 +2,12 @@
 window.BC_LANG = "ro";
 window.BC_LANG_PAGES = ["/", "/about/", "/cleanly/", "/codify/", "/colorfy/", "/combine/", "/compress/", "/comprio/", "/congify/", "/context/", "/convert/", "/convido/", "/cookies/", "/coudio/", "/cqualy/", "/faq/", "/privacy/", "/terms/"];
 window.BC_I18N = {
+ "Show": "Afișează",
+ "next": "înainte",
+ "prev": "înapoi",
+ "Previous slide": "Diapozitivul anterior",
+ "Loading": "Se încarcă",
+ "Skip": "Omite",
  "\" function additionally pass through Cloudflare and are delivered to Discord. We do not use analytics. Third parties handle data under their own privacy policies (": "” trec în plus prin Cloudflare și sunt livrate către Discord. Nu folosim analiză. Terții prelucrează datele conform propriilor politici de confidențialitate (",
  "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻": "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻",
  "&copy;": "&copy;",
@@ -224,7 +230,6 @@ window.BC_I18N = {
  "Adding text to a PDF looks like it should work like any text editor, but a PDF page has no built-in \"blank space to type into\" the way a Word document does — it's closer to a printed sheet. Here's what's actually happening when you drop a text box onto the page, and how to make it look intentional instead of pasted-on.": "Adăugarea de text într-un PDF pare că ar trebui să funcționeze ca într-un editor de text obișnuit, dar o pagină PDF nu are un „spațiu liber în care să scrii”, cum are un document Word — este mai aproape de o foaie tipărită. Iată ce se întâmplă de fapt când pui o casetă de text pe pagină și cum o faci să arate intenționat, nu lipită.",
  "Adjusting a color's brightness or saturation while keeping the same hue": "Reglarea luminozității sau a saturației unei culori păstrând aceeași nuanță",
  "Advanced": "Avansat",
- "Advertising (Google AdSense)": "Publicitate (Google AdSense)",
  "After studying creative signals across different worlds, we found that lifeless interfaces and grey rectangles were causing a serious decrease in inspiration levels. The solution was obvious: more color brings more creativity.": "După ce am studiat semnalele creative din lumi diferite, am descoperit că interfețele fără viață și dreptunghiurile cenușii provocau o scădere serioasă a nivelului de inspirație. Soluția era evidentă: mai multă culoare aduce mai multă creativitate.",
  "Air, sparkle, hiss": "Aer, strălucire, șuierat",
  "Alien Privacy Protocol": "Protocol extraterestru de confidențialitate",
@@ -1142,7 +1147,6 @@ window.BC_I18N = {
  "Monokai": "Monokai",
  "Monokai predates most of the newer themes and carries a distinct, warm palette — olive background undertones, orange and pink accents — that a lot of developers who've used Sublime Text or older setups will immediately recognize. It reads slightly softer in contrast than Dracula, which some people find easier on the eyes for longer viewing.": "Monokai precedă majoritatea temelor mai noi și poartă o paletă caldă, distinctă — nuanțe de măsliniu în fundal, accente portocalii și roz — pe care mulți dezvoltatori care au folosit Sublime Text sau configurări mai vechi o vor recunoaște imediat. Se citește cu un contrast ușor mai blând decât Dracula, ceea ce unii oameni consideră mai odihnitor pentru ochi la vizualizare mai îndelungată.",
  "Monokai: warm and long-established": "Monokai: caldă și veche de când lumea",
- "More about advertising cookies": "Mai multe despre cookie-urile de publicitate",
  "More about analytics cookies": "Mai multe despre cookie-urile de analiză",
  "More about necessary cookies": "Mai multe despre cookie-urile necesare",
  "More share options": "Mai multe opțiuni de partajare",
@@ -1787,7 +1791,6 @@ window.BC_I18N = {
  "Use the page arrows to move between pages — everything stays exactly where you placed it.": "Folosește săgețile paginii pentru a trece de la o pagină la alta — totul rămâne exact unde ai plasat.",
  "Use the rotate button on a file to turn just the picture a quarter at a time. The page keeps its shape, so the picture turns inside it.": "Folosește butonul de rotire al unui fișier pentru a roti doar imaginea, câte un sfert de tură. Pagina își păstrează forma, deci imaginea se rotește în interiorul ei.",
  "Use this signature": "Folosește această semnătură",
- "Used by Google AdSense to show ads. Currently switched off site-wide while we wait on AdSense approval, so this toggle has no effect yet.": "Folosit de Google AdSense pentru a afișa reclame. În prezent dezactivat pe tot site-ul în timp ce așteptăm aprobarea AdSense, deci acest comutator nu are încă niciun efect.",
  "Using JPG when you actually need transparency": "Folosirea JPG când ai de fapt nevoie de transparență",
  "Using a bitrate that doesn't match the content": "Folosirea unui bitrate care nu se potrivește cu conținutul",
  "Using a color with poor contrast": "Folosirea unei culori cu contrast slab",

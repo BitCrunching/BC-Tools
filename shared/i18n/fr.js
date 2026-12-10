@@ -2,6 +2,12 @@
 window.BC_LANG = "fr";
 window.BC_LANG_PAGES = ["/", "/about/", "/cleanly/", "/codify/", "/colorfy/", "/combine/", "/compress/", "/comprio/", "/congify/", "/context/", "/convert/", "/convido/", "/cookies/", "/coudio/", "/cqualy/", "/faq/", "/privacy/", "/terms/"];
 window.BC_I18N = {
+ "Show": "Afficher",
+ "next": "suiv.",
+ "prev": "préc.",
+ "Previous slide": "Diapositive précédente",
+ "Loading": "Chargement",
+ "Skip": "Passer",
  "\" function additionally pass through Cloudflare and are delivered to Discord. We do not use analytics. Third parties handle data under their own privacy policies (": "» transitent en plus par Cloudflare et sont remis à Discord. Nous n’utilisons aucune analyse d’audience. Les tiers traitent les données selon leurs propres politiques de confidentialité (",
  "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻": "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻",
  "&copy;": "&copy;",
@@ -229,7 +235,6 @@ window.BC_I18N = {
  "Adding text to a PDF looks like it should work like any text editor, but a PDF page has no built-in \"blank space to type into\" the way a Word document does — it's closer to a printed sheet. Here's what's actually happening when you drop a text box onto the page, and how to make it look intentional instead of pasted-on.": "Ajouter du texte à un PDF semble devoir fonctionner comme dans n'importe quel éditeur de texte, mais une page PDF n'a pas d'« espace vide où taper » intégré comme un document Word ; c'est plus proche d'une feuille imprimée. Voici ce qui se passe réellement quand vous déposez une zone de texte sur la page, et comment la faire paraître intentionnelle plutôt que plaquée.",
  "Adjusting a color's brightness or saturation while keeping the same hue": "Ajuster la luminosité ou la saturation d'une couleur en gardant la même teinte",
  "Advanced": "Avancé",
- "Advertising (Google AdSense)": "Publicité (Google AdSense)",
  "After studying creative signals across different worlds, we found that lifeless interfaces and grey rectangles were causing a serious decrease in inspiration levels. The solution was obvious: more color brings more creativity.": "Après avoir étudié les signaux créatifs de différents mondes, nous avons constaté que des interfaces sans vie et des rectangles gris causaient une baisse sérieuse du niveau d'inspiration. La solution était évidente : plus de couleur apporte plus de créativité.",
  "Air, sparkle, hiss": "Air, brillance, souffle",
  "Alien Privacy Protocol": "Protocole extraterrestre de confidentialité",
@@ -1156,7 +1161,6 @@ window.BC_I18N = {
  "Monokai": "Monokai",
  "Monokai predates most of the newer themes and carries a distinct, warm palette — olive background undertones, orange and pink accents — that a lot of developers who've used Sublime Text or older setups will immediately recognize. It reads slightly softer in contrast than Dracula, which some people find easier on the eyes for longer viewing.": "Monokai précède la plupart des thèmes plus récents et porte une palette chaude bien distincte, avec des sous-tons d'arrière-plan olive et des accents orange et rose, que beaucoup de développeurs ayant utilisé Sublime Text ou des configurations plus anciennes reconnaîtront immédiatement. Son contraste paraît un peu plus doux que celui de Dracula, ce que certains trouvent plus reposant pour une longue observation.",
  "Monokai: warm and long-established": "Monokai : chaud et établi de longue date",
- "More about advertising cookies": "En savoir plus sur les cookies publicitaires",
  "More about analytics cookies": "En savoir plus sur les cookies statistiques",
  "More about necessary cookies": "En savoir plus sur les cookies nécessaires",
  "More share options": "Plus d'options de partage",
@@ -1805,7 +1809,6 @@ window.BC_I18N = {
  "Use the page arrows to move between pages — everything stays exactly where you placed it.": "Utilisez les flèches de page pour passer d'une page à l'autre : tout reste exactement là où vous l'avez placé.",
  "Use the rotate button on a file to turn just the picture a quarter at a time. The page keeps its shape, so the picture turns inside it.": "Utilisez le bouton de rotation d'un fichier pour faire pivoter uniquement l'image d'un quart de tour à la fois. La page garde sa forme, l'image tourne donc à l'intérieur.",
  "Use this signature": "Utiliser cette signature",
- "Used by Google AdSense to show ads. Currently switched off site-wide while we wait on AdSense approval, so this toggle has no effect yet.": "Utilisé par Google AdSense pour afficher des publicités. Actuellement désactivé sur tout le site dans l'attente de l'approbation d'AdSense, donc ce réglage n'a pas encore d'effet.",
  "Using JPG when you actually need transparency": "Utiliser du JPG alors que vous avez besoin de transparence",
  "Using a bitrate that doesn't match the content": "Utiliser un débit qui ne correspond pas au contenu",
  "Using a color with poor contrast": "Utiliser une couleur au mauvais contraste",

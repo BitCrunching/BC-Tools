@@ -2,6 +2,12 @@
 window.BC_LANG = "cs";
 window.BC_LANG_PAGES = ["/", "/about/", "/cleanly/", "/codify/", "/colorfy/", "/combine/", "/compress/", "/comprio/", "/congify/", "/context/", "/convert/", "/convido/", "/cookies/", "/coudio/", "/cqualy/", "/faq/", "/privacy/", "/terms/"];
 window.BC_I18N = {
+ "Show": "Zobrazit",
+ "next": "další",
+ "prev": "předchozí",
+ "Previous slide": "Předchozí snímek",
+ "Loading": "Načítání",
+ "Skip": "Přeskočit",
  "\" function additionally pass through Cloudflare and are delivered to Discord. We do not use analytics. Third parties handle data under their own privacy policies (": "“ dodatečně procházejí přes Cloudflare a jsou doručena na Discord. Nepoužíváme žádnou analytiku. Třetí strany nakládají s daty podle vlastních zásad ochrany soukromí (",
  "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻": "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻",
  "&copy;": "&copy;",
@@ -229,7 +235,6 @@ window.BC_I18N = {
  "Adding text to a PDF looks like it should work like any text editor, but a PDF page has no built-in \"blank space to type into\" the way a Word document does — it's closer to a printed sheet. Here's what's actually happening when you drop a text box onto the page, and how to make it look intentional instead of pasted-on.": "Přidání textu do PDF vypadá, že by mělo fungovat jako v každém textovém editoru, ale stránka PDF nemá žádné vestavěné „prázdné místo k psaní“ jako dokument Wordu — je spíš jako vytištěný list. Tady je, co se opravdu děje, když na stránku vložíte textové pole, a jak docílit, aby vypadalo záměrně a ne nalepeně.",
  "Adjusting a color's brightness or saturation while keeping the same hue": "Úprava jasu nebo sytosti barvy při zachování stejného odstínu",
  "Advanced": "Pokročilé",
- "Advertising (Google AdSense)": "Reklama (Google AdSense)",
  "After studying creative signals across different worlds, we found that lifeless interfaces and grey rectangles were causing a serious decrease in inspiration levels. The solution was obvious: more color brings more creativity.": "Po důkladném studování signálů z různých světů jsme zjistili, že šedé obdélníky a nevýrazné tvůrčí prostředí vážně snižují úroveň inspirace. Řešení bylo zřejmé: víc barev přinese víc kreativity.",
  "Air, sparkle, hiss": "Vzdušnost, jiskra, šum",
  "Alien Privacy Protocol": "Mimozemský protokol soukromí",
@@ -1156,7 +1161,6 @@ window.BC_I18N = {
  "Monokai": "Monokai",
  "Monokai predates most of the newer themes and carries a distinct, warm palette — olive background undertones, orange and pink accents — that a lot of developers who've used Sublime Text or older setups will immediately recognize. It reads slightly softer in contrast than Dracula, which some people find easier on the eyes for longer viewing.": "Monokai předchází většinu novějších motivů a nese výraznou, vřelou paletu — olivové podtóny pozadí, oranžové a růžové akcenty — kterou hned poznají mnozí vývojáři, kteří používali Sublime Text nebo starší prostředí. Kontrastem je o něco měkčí než Dracula, což některým lidem při delším sledování méně namáhá oči.",
  "Monokai: warm and long-established": "Monokai: vřelý a dlouho zavedený",
- "More about advertising cookies": "Více o reklamních cookies",
  "More about analytics cookies": "Více o analytických cookies",
  "More about necessary cookies": "Více o nezbytných cookies",
  "More share options": "Další možnosti sdílení",
@@ -1805,7 +1809,6 @@ window.BC_I18N = {
  "Use the page arrows to move between pages — everything stays exactly where you placed it.": "Šipkami stránek přecházíte mezi stranami — vše zůstane přesně tam, kam jste to umístili.",
  "Use the rotate button on a file to turn just the picture a quarter at a time. The page keeps its shape, so the picture turns inside it.": "Tlačítkem otočení u souboru otočíte jen obrázek vždy o čtvrt otáčky. Stránka si ponechá tvar, takže se obrázek otáčí uvnitř ní.",
  "Use this signature": "Použít tento podpis",
- "Used by Google AdSense to show ads. Currently switched off site-wide while we wait on AdSense approval, so this toggle has no effect yet.": "Používá Google AdSense k zobrazování reklam. Na celém webu je momentálně vypnuto, dokud nedostaneme schválení AdSense, takže tento přepínač zatím nic nedělá.",
  "Using JPG when you actually need transparency": "Použití JPG, když ve skutečnosti potřebujete průhlednost",
  "Using a bitrate that doesn't match the content": "Použití datového toku, který neodpovídá obsahu",
  "Using a color with poor contrast": "Použití barvy se slabým kontrastem",

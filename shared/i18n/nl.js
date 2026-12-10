@@ -2,6 +2,12 @@
 window.BC_LANG = "nl";
 window.BC_LANG_PAGES = ["/", "/about/", "/cleanly/", "/codify/", "/colorfy/", "/combine/", "/compress/", "/comprio/", "/congify/", "/context/", "/convert/", "/convido/", "/cookies/", "/coudio/", "/cqualy/", "/faq/", "/privacy/", "/terms/"];
 window.BC_I18N = {
+ "Show": "Tonen",
+ "next": "volgende",
+ "prev": "vorige",
+ "Previous slide": "Vorige dia",
+ "Loading": "Laden",
+ "Skip": "Overslaan",
  "\" function additionally pass through Cloudflare and are delivered to Discord. We do not use analytics. Third parties handle data under their own privacy policies (": "”-functie gestuurd worden, lopen bovendien via Cloudflare en worden bij Discord afgeleverd. We gebruiken geen analyses. Derde partijen verwerken gegevens volgens hun eigen privacybeleid (",
  "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻": "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻",
  "&copy;": "&copy;",
@@ -229,7 +235,6 @@ window.BC_I18N = {
  "Adding text to a PDF looks like it should work like any text editor, but a PDF page has no built-in \"blank space to type into\" the way a Word document does — it's closer to a printed sheet. Here's what's actually happening when you drop a text box onto the page, and how to make it look intentional instead of pasted-on.": "Tekst toevoegen aan een pdf lijkt te werken als in elke teksteditor, maar een pdf-pagina heeft geen ingebouwde “lege ruimte om in te typen” zoals een Word-document; het lijkt meer op een afgedrukt vel. Dit gebeurt er echt als je een tekstvak op de pagina zet, en zo laat je het er bedoeld uitzien in plaats van erop geplakt.",
  "Adjusting a color's brightness or saturation while keeping the same hue": "De helderheid of verzadiging van een kleur aanpassen met behoud van dezelfde tint",
  "Advanced": "Geavanceerd",
- "Advertising (Google AdSense)": "Advertenties (Google AdSense)",
  "After studying creative signals across different worlds, we found that lifeless interfaces and grey rectangles were causing a serious decrease in inspiration levels. The solution was obvious: more color brings more creativity.": "Na het bestuderen van creatieve signalen uit verschillende werelden ontdekten we dat levenloze interfaces en grijze rechthoeken zorgden voor een ernstige daling van het inspiratieniveau. De oplossing was duidelijk: meer kleur brengt meer creativiteit.",
  "Air, sparkle, hiss": "Lucht, glans, ruis",
  "Alien Privacy Protocol": "Buitenaards privacyprotocol",
@@ -1156,7 +1161,6 @@ window.BC_I18N = {
  "Monokai": "Monokai",
  "Monokai predates most of the newer themes and carries a distinct, warm palette — olive background undertones, orange and pink accents — that a lot of developers who've used Sublime Text or older setups will immediately recognize. It reads slightly softer in contrast than Dracula, which some people find easier on the eyes for longer viewing.": "Monokai is ouder dan de meeste nieuwere thema's en heeft een eigen, warm palet, met olijfkleurige ondertonen op de achtergrond en oranje en roze accenten, dat veel ontwikkelaars die Sublime Text of oudere omgevingen hebben gebruikt direct herkennen. Het oogt iets zachter in contrast dan Dracula, wat sommige mensen prettiger vinden voor langer kijken.",
  "Monokai: warm and long-established": "Monokai: warm en al lang gevestigd",
- "More about advertising cookies": "Meer over advertentiecookies",
  "More about analytics cookies": "Meer over analytische cookies",
  "More about necessary cookies": "Meer over noodzakelijke cookies",
  "More share options": "Meer deelopties",
@@ -1805,7 +1809,6 @@ window.BC_I18N = {
  "Use the page arrows to move between pages — everything stays exactly where you placed it.": "Gebruik de pagina-pijlen om tussen pagina's te navigeren. Alles blijft precies staan waar je het hebt geplaatst.",
  "Use the rotate button on a file to turn just the picture a quarter at a time. The page keeps its shape, so the picture turns inside it.": "Gebruik de draaiknop bij een bestand om alleen de afbeelding steeds een kwartslag te draaien. De pagina behoudt zijn vorm, dus de afbeelding draait erbinnen.",
  "Use this signature": "Deze handtekening gebruiken",
- "Used by Google AdSense to show ads. Currently switched off site-wide while we wait on AdSense approval, so this toggle has no effect yet.": "Gebruikt door Google AdSense om advertenties te tonen. Momenteel site-breed uitgeschakeld in afwachting van goedkeuring door AdSense, dus deze schakelaar heeft nog geen effect.",
  "Using JPG when you actually need transparency": "JPG gebruiken terwijl je transparantie nodig hebt",
  "Using a bitrate that doesn't match the content": "Een bitrate gebruiken die niet bij de inhoud past",
  "Using a color with poor contrast": "Een kleur met slecht contrast gebruiken",

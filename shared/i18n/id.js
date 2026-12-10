@@ -2,6 +2,12 @@
 window.BC_LANG = "id";
 window.BC_LANG_PAGES = ["/", "/about/", "/cleanly/", "/codify/", "/colorfy/", "/combine/", "/compress/", "/comprio/", "/congify/", "/context/", "/convert/", "/convido/", "/cookies/", "/coudio/", "/cqualy/", "/faq/", "/privacy/", "/terms/"];
 window.BC_I18N = {
+ "Show": "Tampilkan",
+ "next": "berikutnya",
+ "prev": "sebelumnya",
+ "Previous slide": "Slide sebelumnya",
+ "Loading": "Memuat",
+ "Skip": "Lewati",
  "\" function additionally pass through Cloudflare and are delivered to Discord. We do not use analytics. Third parties handle data under their own privacy policies (": "” akan diteruskan melalui Cloudflare dan dikirim ke Discord. Kami tidak menggunakan analitik. Pihak ketiga menangani data sesuai kebijakan privasi mereka sendiri (",
  "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻": "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻",
  "&copy;": "&copy;",
@@ -229,7 +235,6 @@ window.BC_I18N = {
  "Adding text to a PDF looks like it should work like any text editor, but a PDF page has no built-in \"blank space to type into\" the way a Word document does — it's closer to a printed sheet. Here's what's actually happening when you drop a text box onto the page, and how to make it look intentional instead of pasted-on.": "Menambahkan teks ke PDF tampaknya seharusnya seperti editor teks biasa, tetapi halaman PDF tidak punya \"ruang kosong untuk mengetik\" seperti dokumen Word — lebih mirip lembar cetak. Berikut yang sebenarnya terjadi saat Anda menaruh kotak teks di halaman, dan cara membuatnya tampak disengaja, bukan tempelan.",
  "Adjusting a color's brightness or saturation while keeping the same hue": "Menyesuaikan kecerahan atau saturasi warna sambil mempertahankan rona yang sama",
  "Advanced": "Lanjutan",
- "Advertising (Google AdSense)": "Iklan (Google AdSense)",
  "After studying creative signals across different worlds, we found that lifeless interfaces and grey rectangles were causing a serious decrease in inspiration levels. The solution was obvious: more color brings more creativity.": "Setelah mempelajari sinyal kreatif dari berbagai dunia, kami menemukan bahwa antarmuka yang mati dan persegi panjang abu-abu menyebabkan penurunan serius pada tingkat inspirasi. Solusinya jelas: lebih banyak warna membawa lebih banyak kreativitas.",
  "Air, sparkle, hiss": "Udara, kilau, desis",
  "Alien Privacy Protocol": "Protokol Privasi Alien",
@@ -1156,7 +1161,6 @@ window.BC_I18N = {
  "Monokai": "Monokai",
  "Monokai predates most of the newer themes and carries a distinct, warm palette — olive background undertones, orange and pink accents — that a lot of developers who've used Sublime Text or older setups will immediately recognize. It reads slightly softer in contrast than Dracula, which some people find easier on the eyes for longer viewing.": "Monokai lebih tua dari kebanyakan tema baru dan membawa palet hangat yang khas — nuansa latar zaitun, aksen oranye dan merah muda — yang langsung dikenali banyak pengembang yang pernah memakai Sublime Text atau pengaturan lama. Kontrasnya sedikit lebih lembut daripada Dracula, yang menurut sebagian orang lebih nyaman bagi mata untuk dilihat lebih lama.",
  "Monokai: warm and long-established": "Monokai: hangat dan sudah lama mapan",
- "More about advertising cookies": "Selengkapnya tentang cookie iklan",
  "More about analytics cookies": "Selengkapnya tentang cookie analitik",
  "More about necessary cookies": "Selengkapnya tentang cookie yang diperlukan",
  "More share options": "Opsi berbagi lainnya",
@@ -1805,7 +1809,6 @@ window.BC_I18N = {
  "Use the page arrows to move between pages — everything stays exactly where you placed it.": "Gunakan panah halaman untuk berpindah antarhalaman — semuanya tetap persis di tempat Anda menaruhnya.",
  "Use the rotate button on a file to turn just the picture a quarter at a time. The page keeps its shape, so the picture turns inside it.": "Gunakan tombol putar pada berkas untuk memutar gambarnya saja seperempat putaran sekali. Halaman tetap berbentuk sama, jadi gambar berputar di dalamnya.",
  "Use this signature": "Gunakan tanda tangan ini",
- "Used by Google AdSense to show ads. Currently switched off site-wide while we wait on AdSense approval, so this toggle has no effect yet.": "Digunakan oleh Google AdSense untuk menampilkan iklan. Saat ini dinonaktifkan di seluruh situs selagi menunggu persetujuan AdSense, jadi sakelar ini belum berpengaruh.",
  "Using JPG when you actually need transparency": "Memakai JPG padahal Anda butuh transparansi",
  "Using a bitrate that doesn't match the content": "Memakai bitrate yang tidak sesuai dengan konten",
  "Using a color with poor contrast": "Memakai warna dengan kontras buruk",

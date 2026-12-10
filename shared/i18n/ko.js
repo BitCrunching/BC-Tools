@@ -2,6 +2,12 @@
 window.BC_LANG = "ko";
 window.BC_LANG_PAGES = ["/", "/about/", "/cleanly/", "/codify/", "/colorfy/", "/combine/", "/compress/", "/comprio/", "/congify/", "/context/", "/convert/", "/convido/", "/cookies/", "/coudio/", "/cqualy/", "/faq/", "/privacy/", "/terms/"];
 window.BC_I18N = {
+ "Show": "표시",
+ "next": "다음",
+ "prev": "이전",
+ "Previous slide": "이전 슬라이드",
+ "Loading": "로딩 중",
+ "Skip": "건너뛰기",
  "\" function additionally pass through Cloudflare and are delivered to Discord. We do not use analytics. Third parties handle data under their own privacy policies (": "” 기능으로 보낸 신고는 Cloudflare를 추가로 거쳐 Discord로 전달됩니다. 분석 도구는 사용하지 않습니다. 제3자는 각자의 개인정보 처리방침에 따라 데이터를 처리합니다(",
  "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻": "#!/dev/null_0x9B2C_&amp;&amp;01001000_&gt;&gt;&gt;_play_non-disturbing_ad_below_&lt;&lt;&lt;_~0x00~_(╯°□°)╯︵┻━┻",
  "&copy;": "&copy;",
@@ -229,7 +235,6 @@ window.BC_I18N = {
  "Adding text to a PDF looks like it should work like any text editor, but a PDF page has no built-in \"blank space to type into\" the way a Word document does — it's closer to a printed sheet. Here's what's actually happening when you drop a text box onto the page, and how to make it look intentional instead of pasted-on.": "PDF에 텍스트를 추가하는 것은 일반 텍스트 편집기처럼 동작해야 할 것 같지만, PDF 페이지에는 Word 문서처럼 “입력할 빈 공간”이 내장되어 있지 않습니다. 인쇄된 종이에 더 가깝습니다. 페이지에 텍스트 상자를 놓을 때 실제로 어떤 일이 일어나는지, 그리고 붙여 넣은 것이 아니라 의도한 것처럼 보이게 하는 방법을 알아봅니다.",
  "Adjusting a color's brightness or saturation while keeping the same hue": "같은 색조를 유지하면서 색의 밝기나 채도 조정하기",
  "Advanced": "고급",
- "Advertising (Google AdSense)": "광고(Google AdSense)",
  "After studying creative signals across different worlds, we found that lifeless interfaces and grey rectangles were causing a serious decrease in inspiration levels. The solution was obvious: more color brings more creativity.": "여러 세계의 창작 신호를 연구한 끝에, 생기 없는 인터페이스와 회색 직사각형이 영감 수준을 심각하게 떨어뜨린다는 사실을 발견했습니다. 해결책은 분명했습니다. 더 많은 색이 더 많은 창의성을 가져온다는 것입니다.",
  "Air, sparkle, hiss": "공기감, 반짝임, 쉬익 소리",
  "Alien Privacy Protocol": "외계 개인정보 프로토콜",
@@ -1156,7 +1161,6 @@ window.BC_I18N = {
  "Monokai": "Monokai",
  "Monokai predates most of the newer themes and carries a distinct, warm palette — olive background undertones, orange and pink accents — that a lot of developers who've used Sublime Text or older setups will immediately recognize. It reads slightly softer in contrast than Dracula, which some people find easier on the eyes for longer viewing.": "Monokai는 대부분의 최신 테마보다 먼저 나왔고 올리브색 배경 톤과 주황, 분홍 강조색의 뚜렷하고 따뜻한 팔레트를 지니고 있어, Sublime Text나 오래된 환경을 써 본 많은 개발자가 바로 알아봅니다. Dracula보다 대비가 약간 더 부드럽게 읽히는데, 일부 사람들은 오래 볼 때 눈이 더 편하다고 느낍니다.",
  "Monokai: warm and long-established": "Monokai: 따뜻하고 오래 자리 잡은 테마",
- "More about advertising cookies": "광고 쿠키에 대해 더 알아보기",
  "More about analytics cookies": "분석 쿠키에 대해 더 알아보기",
  "More about necessary cookies": "필수 쿠키에 대해 더 알아보기",
  "More share options": "더 많은 공유 옵션",
@@ -1805,7 +1809,6 @@ window.BC_I18N = {
  "Use the page arrows to move between pages — everything stays exactly where you placed it.": "페이지 화살표로 페이지 사이를 이동하세요. 모든 것이 놓은 위치 그대로 유지됩니다.",
  "Use the rotate button on a file to turn just the picture a quarter at a time. The page keeps its shape, so the picture turns inside it.": "파일의 회전 버튼으로 이미지만 한 번에 90°씩 돌릴 수 있습니다. 페이지 모양은 그대로이고 이미지가 그 안에서 회전합니다.",
  "Use this signature": "이 서명 사용",
- "Used by Google AdSense to show ads. Currently switched off site-wide while we wait on AdSense approval, so this toggle has no effect yet.": "Google AdSense에서 광고를 표시하는 데 사용합니다. 현재 AdSense 승인을 기다리는 동안 사이트 전체에서 꺼져 있으므로 이 토글은 아직 효과가 없습니다.",
  "Using JPG when you actually need transparency": "실제로 투명도가 필요한데 JPG 사용하기",
  "Using a bitrate that doesn't match the content": "콘텐츠에 맞지 않는 비트레이트 사용하기",
  "Using a color with poor contrast": "대비가 낮은 색 사용하기",
