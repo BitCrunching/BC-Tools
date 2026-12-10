@@ -1,5 +1,5 @@
 const BC_HOME = /^\/(?:(?:cs|de|en-us|es|fr|id|it|ja|ko|nl|pl|pt|ro)\/)?(?:index\.html)?$/;
-const BC_SPLASH_CSS = "/shared/anon-prompt.css?v=223";
+const BC_SPLASH_CSS = "/shared/anon-prompt.css?v=227";
 
 const TOOL_TILES = [["Convert", "#B84CFF", "convert", "Convert images between JPG, PNG, WEBP, HEIC/HEIF and PDF"], ["Compress", "#3FBFE8", "compress", "Reduce image size while keeping quality"], ["Combine", "#FF6961", "combine", "Merge PDF files into a single document in any order you like"], ["Cleanly", "#7ED321", "cleanly", "Remove GPS location, camera model, editor data in SVGs or any other hidden metadata"], ["Context", "#F6D44A", "context", "Add signatures, shapes and text to your PDF"], ["Congify", "#22D3D0", "gif", "Create your own GIF"], ["Coudio", "#18C98A", "coudio", "Transform video into audio formats (MP3, WAV, OGG, AIFF, AU, CAF, VOC)"], ["Cqualy", "#3FBFE8", "cqualy", "Shape your sound with an equalizer"], ["Codify", "#C81C86", "codify", "Turn a code snippet into a beautiful, styled screenshot"], ["Colorfy", "#FF8A4C", "colorfy", "Find any color's code (HEX, RGB, HSB, and HSL)"], ["Comprio", "#3B6CF6", "comprio", "Shrink a video's file size (MP4, MOV, WebM and more)"], ["Convido", "#B84CFF", "convido", "Convert a video to MP4, WebM, MOV or MKV"]];
 
@@ -271,7 +271,7 @@ function bcScenes(t){
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     function schedule(){
       clearTimeout(timer);
-      if (!held && !still && !minimized) timer = setTimeout(() => show(current + 1), 7000);
+      if (!held && !still && !minimized) timer = setTimeout(() => show(current + 1), 6000);
     }
     function show(i){
       current = (i + data.length) % data.length;
